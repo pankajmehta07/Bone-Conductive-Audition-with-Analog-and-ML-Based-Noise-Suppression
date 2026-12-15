@@ -1,0 +1,10 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MIC_AMM-3738-B-R")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/MIC_AMM-3738-B-R.pretty")(options "")(descr ""))
+  (lib (name "QFN50P700X700X60-49N")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/QFN50P700X700X60-49N.pretty")(options "")(descr ""))
+  (lib (name "SOIC127P599X175-8N")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/SOIC127P599X175-8N.pretty")(options "")(descr ""))
+  (lib (name "SON40P300X300X80-15N")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/SON40P300X300X80-15N.pretty")(options "")(descr ""))
+  (lib (name "TRIM_TC33X-2-103E")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/TRIM_TC33X-2-103E.pretty")(options "")(descr ""))
+  (lib (name "TRIM_TC33X-2-104E")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/TRIM_TC33X-2-104E.pretty")(options "")(descr ""))
+  (lib (name "VREG_TLV76701DGNR")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/VREG_TLV76701DGNR.pretty")(options "")(descr ""))
+)
