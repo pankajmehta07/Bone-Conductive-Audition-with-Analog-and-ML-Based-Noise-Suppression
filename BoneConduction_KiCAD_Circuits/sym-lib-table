@@ -8,4 +8,5 @@
   (lib (name "TC33X-2-104E")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/TC33X-2-104E.kicad_sym")(options "")(descr ""))
   (lib (name "TLV76701DGNR")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/TLV76701DGNR.kicad_sym")(options "")(descr ""))
   (lib (name "BoneConductionTransducer")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/BoneConductionTransducer.kicad_sym")(options "")(descr ""))
+  (lib (name "4-1437565-9")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/4-1437565-9.kicad_sym")(options "")(descr ""))
 )

@@ -7,4 +7,5 @@
   (lib (name "TRIM_TC33X-2-103E")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/TRIM_TC33X-2-103E.pretty")(options "")(descr ""))
   (lib (name "TRIM_TC33X-2-104E")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/TRIM_TC33X-2-104E.pretty")(options "")(descr ""))
   (lib (name "VREG_TLV76701DGNR")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/VREG_TLV76701DGNR.pretty")(options "")(descr ""))
+  (lib (name "TE_4-1437565-9")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints/TE_4-1437565-9.pretty")(options "")(descr ""))
 )
