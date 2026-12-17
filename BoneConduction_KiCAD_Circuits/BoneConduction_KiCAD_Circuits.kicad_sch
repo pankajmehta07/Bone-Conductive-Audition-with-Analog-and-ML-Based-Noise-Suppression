@@ -6210,7 +6210,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "10nF"
 			(at 84.074 72.136 0)
 			(effects
 				(font
@@ -7280,7 +7280,7 @@
 				)
 			)
 		)
-		(property "Value" "NC"
+		(property "Value" "10K"
 			(at 74.676 28.956 90)
 			(effects
 				(font
