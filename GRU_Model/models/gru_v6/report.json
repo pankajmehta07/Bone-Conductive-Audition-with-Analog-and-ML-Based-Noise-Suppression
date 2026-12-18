@@ -1,0 +1,630 @@
+{
+  "model_type": "GRU",
+  "dataset": "d:\\sem8\\Bone-Conductive-Audition-with-Analog-and-ML-Based-Noise-Suppression\\GRU_Model\\datasets\\dataset_v5.npz",
+  "dataset_schema_version": 5,
+  "sequence_length": 40,
+  "hop_seconds": 0.005,
+  "sequence_history_seconds": 0.20500000000000002,
+  "features": [
+    "log10_rms",
+    "peak",
+    "crest",
+    "hf_ratio",
+    "zcr",
+    "rise_vs_median",
+    "rise_vs_min",
+    "rise_1",
+    "rise_3"
+  ],
+  "feature_standardisation": {
+    "mean": [
+      -2.4703545570373535,
+      0.048897240310907364,
+      2.2742958068847656,
+      0.17887741327285767,
+      0.09626869857311249,
+      -0.14116214215755463,
+      7.769325256347656,
+      0.001102641923353076,
+      0.002299197716638446
+    ],
+    "std": [
+      1.20469331741333,
+      0.09280779957771301,
+      0.8934444785118103,
+      0.12197354435920715,
+      0.07151274383068085,
+      8.980255126953125,
+      10.282954216003418,
+      2.460977792739868,
+      4.465056896209717
+    ]
+  },
+  "gru_units": 8,
+  "dense_units": 8,
+  "parameters": 537,
+  "estimated_macs_per_sequence": 16400,
+  "training_seconds": 142.92,
+  "epochs_run": 14,
+  "class_weights": {
+    "0": 1.0,
+    "1": 11.409540808048028
+  },
+  "training_endpoints": {
+    "total": 305920,
+    "positives": 24652,
+    "negatives": 281268,
+    "near_event_s": 0.5,
+    "neg_keep_frac": 0.1
+  },
+  "ignore_quiet_db": 20.0,
+  "selection": {
+    "monitor": "val_event_score",
+    "target_fa_per_min": 3.0,
+    "target_event_recall": 0.95,
+    "onset_tolerance_ms": 15.0
+  },
+  "tflite_float_bytes": 131520,
+  "tflite_int8_bytes": 239072,
+  "tflite_float_conversion_error": null,
+  "tflite_int8_conversion_error": null,
+  "int8_quantization": {
+    "input_scale": 0.13368438184261322,
+    "input_zero_point": -46,
+    "output_scale": 0.00390625,
+    "output_zero_point": -128,
+    "batched_inference": true
+  },
+  "float": {
+    "threshold": 0.9892590032929083,
+    "threshold_mode": "fa",
+    "threshold_at_target_recall": 0.8903671503067017,
+    "threshold_at_target_fa": 0.9892590032929083,
+    "validation": {
+      "threshold": 0.98926,
+      "frame": {
+        "precision": 0.3398,
+        "recall": 0.5941,
+        "f1": 0.4323,
+        "tp": 385,
+        "fp": 748,
+        "fn": 263,
+        "positives": 648
+      },
+      "average_precision": 0.47304,
+      "event": {
+        "events": 25,
+        "detected": 23,
+        "event_recall": 0.92,
+        "onset_recall": 0.0,
+        "onset_tolerance_ms": 15.0,
+        "latency_ms_median": 25.0,
+        "latency_ms_p90": 40.0,
+        "false_alarms": 157,
+        "false_alarm_frames": 717,
+        "evaluated_seconds": 3324.825,
+        "false_alarms_per_min": 2.833,
+        "muted_by_false_alarms_percent": 0.236
+      }
+    },
+    "test": {
+      "threshold": 0.98926,
+      "frame": {
+        "precision": 0.224,
+        "recall": 0.742,
+        "f1": 0.3441,
+        "tp": 256,
+        "fp": 887,
+        "fn": 89,
+        "positives": 345
+      },
+      "average_precision": 0.6044,
+      "event": {
+        "events": 28,
+        "detected": 26,
+        "event_recall": 0.9286,
+        "onset_recall": 0.0357,
+        "onset_tolerance_ms": 15.0,
+        "latency_ms_median": 25.0,
+        "latency_ms_p90": 25.0,
+        "false_alarms": 101,
+        "false_alarm_frames": 703,
+        "evaluated_seconds": 602.345,
+        "false_alarms_per_min": 10.061,
+        "muted_by_false_alarms_percent": 0.838
+      }
+    },
+    "validation_by_folder": {
+      "own_speech": {
+        "frames": 546306,
+        "class1_frames": 0,
+        "class0_frames": 546306,
+        "false_positive_rate": 0.0011
+      },
+      "own_transients": {
+        "frames": 29620,
+        "class1_frames": 648,
+        "class0_frames": 28972,
+        "recall": 0.5941,
+        "false_positive_rate": 0.0018
+      },
+      "public_noise": {
+        "frames": 21098,
+        "class1_frames": 0,
+        "class0_frames": 21098,
+        "false_positive_rate": 0.0
+      },
+      "public_speech": {
+        "frames": 67610,
+        "class1_frames": 0,
+        "class0_frames": 67610,
+        "false_positive_rate": 0.0018
+      },
+      "public_transients": {
+        "frames": 0,
+        "class1_frames": 0,
+        "class0_frames": 0
+      }
+    },
+    "test_by_folder": {
+      "test_speech": {
+        "frames": 85112,
+        "class1_frames": 0,
+        "class0_frames": 85112,
+        "false_positive_rate": 0.0071
+      },
+      "test_transients": {
+        "frames": 34958,
+        "class1_frames": 345,
+        "class0_frames": 34613,
+        "recall": 0.742,
+        "false_positive_rate": 0.0082
+      }
+    }
+  },
+  "int8": {
+    "threshold": 0.9921875,
+    "threshold_mode": "fa",
+    "threshold_at_target_recall": 0.88671875,
+    "threshold_at_target_fa": 0.9921875,
+    "validation": {
+      "threshold": 0.99219,
+      "frame": {
+        "precision": 0.3646,
+        "recall": 0.5694,
+        "f1": 0.4446,
+        "tp": 369,
+        "fp": 643,
+        "fn": 279,
+        "positives": 648
+      },
+      "average_precision": 0.32528,
+      "event": {
+        "events": 25,
+        "detected": 22,
+        "event_recall": 0.88,
+        "onset_recall": 0.0,
+        "onset_tolerance_ms": 15.0,
+        "latency_ms_median": 25.0,
+        "latency_ms_p90": 49.0,
+        "false_alarms": 151,
+        "false_alarm_frames": 614,
+        "evaluated_seconds": 3324.825,
+        "false_alarms_per_min": 2.725,
+        "muted_by_false_alarms_percent": 0.227
+      }
+    },
+    "test": {
+      "threshold": 0.99219,
+      "frame": {
+        "precision": 0.2354,
+        "recall": 0.7362,
+        "f1": 0.3567,
+        "tp": 254,
+        "fp": 825,
+        "fn": 91,
+        "positives": 345
+      },
+      "average_precision": 0.21215,
+      "event": {
+        "events": 28,
+        "detected": 26,
+        "event_recall": 0.9286,
+        "onset_recall": 0.0357,
+        "onset_tolerance_ms": 15.0,
+        "latency_ms_median": 25.0,
+        "latency_ms_p90": 25.0,
+        "false_alarms": 107,
+        "false_alarm_frames": 646,
+        "evaluated_seconds": 602.345,
+        "false_alarms_per_min": 10.658,
+        "muted_by_false_alarms_percent": 0.888
+      }
+    },
+    "validation_by_folder": {
+      "own_speech": {
+        "frames": 546306,
+        "class1_frames": 0,
+        "class0_frames": 546306,
+        "false_positive_rate": 0.0009
+      },
+      "own_transients": {
+        "frames": 29620,
+        "class1_frames": 648,
+        "class0_frames": 28972,
+        "recall": 0.5694,
+        "false_positive_rate": 0.0017
+      },
+      "public_noise": {
+        "frames": 21098,
+        "class1_frames": 0,
+        "class0_frames": 21098,
+        "false_positive_rate": 0.0
+      },
+      "public_speech": {
+        "frames": 67610,
+        "class1_frames": 0,
+        "class0_frames": 67610,
+        "false_positive_rate": 0.0016
+      },
+      "public_transients": {
+        "frames": 0,
+        "class1_frames": 0,
+        "class0_frames": 0
+      }
+    },
+    "test_by_folder": {
+      "test_speech": {
+        "frames": 85112,
+        "class1_frames": 0,
+        "class0_frames": 85112,
+        "false_positive_rate": 0.0065
+      },
+      "test_transients": {
+        "frames": 34958,
+        "class1_frames": 345,
+        "class0_frames": 34613,
+        "recall": 0.7362,
+        "false_positive_rate": 0.0078
+      }
+    }
+  },
+  "operating_points_float": [
+    {
+      "smooth_frames": 1,
+      "target": "recall=0.8",
+      "threshold": 0.99196,
+      "val_event_recall": 0.84,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.588,
+      "val_muted_percent": 0.132,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 6.574,
+      "test_muted_percent": 0.548
+    },
+    {
+      "smooth_frames": 1,
+      "target": "recall=0.9",
+      "threshold": 0.99086,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 2.238,
+      "val_muted_percent": 0.186,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 7.272,
+      "test_muted_percent": 0.606
+    },
+    {
+      "smooth_frames": 1,
+      "target": "recall=0.95",
+      "threshold": 0.89037,
+      "val_event_recall": 0.96,
+      "val_onset_recall": 0.08,
+      "val_false_alarms_per_min": 27.286,
+      "val_muted_percent": 2.274,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 46.917,
+      "test_muted_percent": 3.91
+    },
+    {
+      "smooth_frames": 1,
+      "target": "fa=1.0",
+      "threshold": 0.99419,
+      "val_event_recall": 0.8,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 0.758,
+      "val_muted_percent": 0.063,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 3.984,
+      "test_muted_percent": 0.332
+    },
+    {
+      "smooth_frames": 1,
+      "target": "fa=3.0",
+      "threshold": 0.99042,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 2.346,
+      "val_muted_percent": 0.195,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 8.766,
+      "test_muted_percent": 0.73
+    },
+    {
+      "smooth_frames": 1,
+      "target": "fa=5.0",
+      "threshold": 0.98641,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 4.006,
+      "val_muted_percent": 0.334,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 25.0,
+      "test_false_alarms_per_min": 12.252,
+      "test_muted_percent": 1.021
+    },
+    {
+      "smooth_frames": 3,
+      "target": "recall=0.8",
+      "threshold": 0.99046,
+      "val_event_recall": 0.84,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.263,
+      "val_muted_percent": 0.105,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 6.076,
+      "test_muted_percent": 0.506
+    },
+    {
+      "smooth_frames": 3,
+      "target": "recall=0.9",
+      "threshold": 0.98795,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.913,
+      "val_muted_percent": 0.159,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 8.268,
+      "test_muted_percent": 0.689
+    },
+    {
+      "smooth_frames": 3,
+      "target": "recall=0.95",
+      "threshold": 0.87222,
+      "val_event_recall": 0.96,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 21.709,
+      "val_muted_percent": 1.809,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 40.043,
+      "test_muted_percent": 3.337
+    },
+    {
+      "smooth_frames": 3,
+      "target": "fa=1.0",
+      "threshold": 0.99241,
+      "val_event_recall": 0.8,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 0.776,
+      "val_muted_percent": 0.065,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 4.682,
+      "test_muted_percent": 0.39
+    },
+    {
+      "smooth_frames": 3,
+      "target": "fa=3.0",
+      "threshold": 0.98524,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 2.599,
+      "val_muted_percent": 0.217,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 9.563,
+      "test_muted_percent": 0.797
+    },
+    {
+      "smooth_frames": 3,
+      "target": "fa=5.0",
+      "threshold": 0.97864,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 4.439,
+      "val_muted_percent": 0.37,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 35.0,
+      "test_false_alarms_per_min": 12.85,
+      "test_muted_percent": 1.071
+    },
+    {
+      "smooth_frames": 5,
+      "target": "recall=0.8",
+      "threshold": 0.98977,
+      "val_event_recall": 0.84,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.011,
+      "val_muted_percent": 0.084,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 45.0,
+      "test_false_alarms_per_min": 5.977,
+      "test_muted_percent": 0.498
+    },
+    {
+      "smooth_frames": 5,
+      "target": "recall=0.9",
+      "threshold": 0.98666,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.624,
+      "val_muted_percent": 0.135,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 45.0,
+      "test_false_alarms_per_min": 8.367,
+      "test_muted_percent": 0.697
+    },
+    {
+      "smooth_frames": 5,
+      "target": "recall=0.95",
+      "threshold": 0.8437,
+      "val_event_recall": 0.96,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 20.482,
+      "val_muted_percent": 1.707,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 42.5,
+      "test_false_alarms_per_min": 38.848,
+      "test_muted_percent": 3.237
+    },
+    {
+      "smooth_frames": 5,
+      "target": "fa=1.0",
+      "threshold": 0.99027,
+      "val_event_recall": 0.8,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 0.956,
+      "val_muted_percent": 0.08,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 45.0,
+      "test_false_alarms_per_min": 5.479,
+      "test_muted_percent": 0.457
+    },
+    {
+      "smooth_frames": 5,
+      "target": "fa=3.0",
+      "threshold": 0.98388,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 2.202,
+      "val_muted_percent": 0.183,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 45.0,
+      "test_false_alarms_per_min": 9.363,
+      "test_muted_percent": 0.78
+    },
+    {
+      "smooth_frames": 5,
+      "target": "fa=5.0",
+      "threshold": 0.97079,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 4.457,
+      "val_muted_percent": 0.371,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 45.0,
+      "test_false_alarms_per_min": 14.643,
+      "test_muted_percent": 1.22
+    },
+    {
+      "smooth_frames": 9,
+      "target": "recall=0.8",
+      "threshold": 0.9883,
+      "val_event_recall": 0.84,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 0.848,
+      "val_muted_percent": 0.071,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 65.0,
+      "test_false_alarms_per_min": 5.18,
+      "test_muted_percent": 0.432
+    },
+    {
+      "smooth_frames": 9,
+      "target": "recall=0.9",
+      "threshold": 0.98542,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 1.245,
+      "val_muted_percent": 0.104,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 65.0,
+      "test_false_alarms_per_min": 6.475,
+      "test_muted_percent": 0.54
+    },
+    {
+      "smooth_frames": 9,
+      "target": "recall=0.95",
+      "threshold": 0.65691,
+      "val_event_recall": 0.96,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 28.477,
+      "val_muted_percent": 2.373,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 50.0,
+      "test_false_alarms_per_min": 42.036,
+      "test_muted_percent": 3.503
+    },
+    {
+      "smooth_frames": 9,
+      "target": "fa=1.0",
+      "threshold": 0.98783,
+      "val_event_recall": 0.88,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 0.993,
+      "val_muted_percent": 0.083,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0,
+      "test_latency_ms_median": 65.0,
+      "test_false_alarms_per_min": 5.777,
+      "test_muted_percent": 0.481
+    },
+    {
+      "smooth_frames": 9,
+      "target": "fa=3.0",
+      "threshold": 0.97194,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 2.978,
+      "val_muted_percent": 0.248,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 65.0,
+      "test_false_alarms_per_min": 11.256,
+      "test_muted_percent": 0.938
+    },
+    {
+      "smooth_frames": 9,
+      "target": "fa=5.0",
+      "threshold": 0.95533,
+      "val_event_recall": 0.92,
+      "val_onset_recall": 0.0,
+      "val_false_alarms_per_min": 4.872,
+      "val_muted_percent": 0.406,
+      "test_event_recall": 0.9286,
+      "test_onset_recall": 0.0357,
+      "test_latency_ms_median": 65.0,
+      "test_false_alarms_per_min": 14.643,
+      "test_muted_percent": 1.22
+    }
+  ]
+}

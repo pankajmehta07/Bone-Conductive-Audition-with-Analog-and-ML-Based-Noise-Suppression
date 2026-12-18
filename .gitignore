@@ -3,3 +3,19 @@ Circuit\ Tests
 
 *.zip
 
+# GRU_Model
+GRU_Model/raw_audio/
+GRU_Model/Audacity/
+GRU_Model/datasets/*.npz
+GRU_Model/datasets/*_meta.csv
+GRU_Model/datasets/*_events.csv
+GRU_Model/models/**/*.keras
+GRU_Model/models/**/*.tflite
+GRU_Model/models/**/training_report.png
+!GRU_Model/models/gru_v9_onset/best/*
+venv/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+*.tmp
+.manifest-check-*

@@ -1,0 +1,5 @@
+,epochs,best_epoch,val_event_recall,val_energy_onset_recall,val_latency_from_onset_ms_median,val_latency_from_onset_ms_p90,val_false_alarms_per_min,val_muted_by_false_alarms_percent,val_frame_pr_auc,test_event_recall,test_energy_onset_recall,test_latency_from_onset_ms_median,test_latency_from_onset_ms_p90,test_false_alarms_per_min,test_muted_by_false_alarms_percent,test_frame_pr_auc,int8_test_event_recall,int8_test_false_alarms_per_min
+mean,19.0,11.0,0.94,0.94,0.0,1.0,2.688,0.2242,0.7368,0.9143,0.9072,1.0,4.5,9.4672,0.789,0.4406,0.9143,9.5538
+std,5.6125,5.6125,0.0137,0.0137,0.0,2.2361,0.1172,0.0097,0.0558,0.0196,0.032,2.2361,4.4721,1.6402,0.1365,0.0557,0.0196,1.2711
+min,13.0,5.0,0.925,0.925,0.0,0.0,2.503,0.209,0.6588,0.8929,0.8571,0.0,0.0,7.183,0.599,0.3698,0.8929,7.875
+max,28.0,20.0,0.95,0.95,0.0,5.0,2.806,0.234,0.8118,0.9286,0.9286,5.0,10.0,11.596,0.966,0.5006,0.9286,10.99

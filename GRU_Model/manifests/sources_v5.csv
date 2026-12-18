@@ -446,3 +446,11 @@ test\speech\test_speech8.wav,test_speech,recording:test\speech\test_speech8.wav,
 test\speech\test_speech9.wav,test_speech,recording:test\speech\test_speech9.wav,test,reviewed,
 test\transients\test_transient2.wav,test_transients,recording:test\transients\test_transient2.wav,test,reviewed,test\transients\test_transient2_labels.txt
 test\transients\test_transient3.wav,test_transients,recording:test\transients\test_transient3.wav,test,reviewed,test\transients\test_transient3_labels.txt
+own_speech\noise1.wav,own_speech,recording:own_speech\noise1.wav,train,reviewed,
+own_speech\noise2.wav,own_speech,recording:own_speech\noise2.wav,train,reviewed,
+own_speech\noise3.wav,own_speech,recording:own_speech\noise3.wav,train,reviewed,
+own_speech\noise4.wav,own_speech,recording:own_speech\noise4.wav,train,reviewed,
+own_speech\noise5.wav,own_speech,recording:own_speech\noise5.wav,val,reviewed,
+test\speech\test_speech10.wav,test_speech,recording:test\speech\test_speech10.wav,test,reviewed,
+own_transients\audio26.wav,own_transients,recording:own_transients\audio26.wav,train,reviewed,own_transients\audio26_labels.txt
+own_transients\audio27.wav,own_transients,recording:own_transients\audio27.wav,val,reviewed,own_transients\audio27_labels.txt
