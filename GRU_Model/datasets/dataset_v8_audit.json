@@ -3,55 +3,56 @@
   "seed": 42,
   "use_proposed_labels": true,
   "augmented_streams": {
-    "reverb": 68,
-    "transient_in_speech": 63
+    "reverb": 72,
+    "transient_in_speech": 75
   },
-  "source_count": 455,
-  "stream_count": 902,
+  "source_count": 464,
+  "stream_count": 927,
   "splits": {
     "train": {
-      "frames": 3879315,
-      "class0_frames": 3827914,
-      "class1_frames": 51401,
-      "train_endpoints": 3711381,
-      "eval_endpoints": 3671805,
-      "reviewed_positive_frames": 20933,
-      "trained_positive_frames": 51187,
-      "event_regions": 1289,
-      "reviewed_event_regions": 555,
-      "original_reviewed_event_regions": 111,
-      "reviewed_events_without_eligible_endpoint": 0
+      "frames": 4123195,
+      "class0_frames": 4061747,
+      "class1_frames": 61448,
+      "train_endpoints": 3948513,
+      "eval_endpoints": 3908937,
+      "reviewed_positive_frames": 30895,
+      "trained_positive_frames": 61149,
+      "event_regions": 1624,
+      "reviewed_event_regions": 890,
+      "original_reviewed_event_regions": 178,
+      "reviewed_events_without_eligible_endpoint": 5
     },
     "val": {
-      "frames": 764980,
-      "class0_frames": 755153,
-      "class1_frames": 9827,
-      "train_endpoints": 725194,
-      "eval_endpoints": 714262,
-      "reviewed_positive_frames": 1373,
-      "trained_positive_frames": 9827,
-      "event_regions": 218,
-      "reviewed_event_regions": 40,
-      "original_reviewed_event_regions": 40,
+      "frames": 777099,
+      "class0_frames": 766592,
+      "class1_frames": 10507,
+      "train_endpoints": 737273,
+      "eval_endpoints": 726341,
+      "reviewed_positive_frames": 2053,
+      "trained_positive_frames": 10507,
+      "event_regions": 235,
+      "reviewed_event_regions": 57,
+      "original_reviewed_event_regions": 57,
       "reviewed_events_without_eligible_endpoint": 0
     },
     "test": {
-      "frames": 139148,
-      "class0_frames": 138404,
-      "class1_frames": 744,
-      "train_endpoints": 138668,
-      "eval_endpoints": 138668,
-      "reviewed_positive_frames": 744,
-      "trained_positive_frames": 744,
-      "event_regions": 28,
-      "reviewed_event_regions": 28,
-      "original_reviewed_event_regions": 28,
+      "frames": 185924,
+      "class0_frames": 182900,
+      "class1_frames": 3024,
+      "train_endpoints": 185284,
+      "eval_endpoints": 185284,
+      "reviewed_positive_frames": 3024,
+      "trained_positive_frames": 3024,
+      "event_regions": 93,
+      "reviewed_event_regions": 93,
+      "original_reviewed_event_regions": 93,
       "reviewed_events_without_eligible_endpoint": 0
     }
   },
   "cross_split_group_overlap": 0,
   "cross_split_file_hash_overlap": 0,
   "warnings": [
+    "train: reviewed events occur entirely during feature warm-up; see event table.",
     "Test has fewer than 100 reviewed event regions; collect more independent held-out events."
   ],
   "build_options": {
@@ -80,7 +81,7 @@
       40.0
     ]
   },
-  "manifest_sha256": "16a3546734b06526c20ba9a31870720a5a49e8fb97e3b99f83d118ed3a83f591",
+  "manifest_sha256": "a7fa34fa546f8fce5db69c1fafff250ac7d795480d49d65a58e2198d75416552",
   "preprocessing": {
     "sample_rate": 16000,
     "frame_samples": 160,
