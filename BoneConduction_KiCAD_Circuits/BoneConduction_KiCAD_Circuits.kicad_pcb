@@ -3220,7 +3220,7 @@
 		(descr "Through hole straight pin header, 1x02, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x02 2.54mm single row")
 		(property "Reference" "U5"
-			(at 0.1 5 0)
+			(at 0.1 4.8 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3e761cbd-cd99-48fe-857f-55602007bc95")
@@ -11582,6 +11582,17 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(gr_rect
+		(start 155.5 70.5)
+		(end 187.5 97.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "9b8747ae-b000-4fdd-b710-ff3b52f5e93c")
 	)
 	(gr_text "Stencil is designed based on 0.125mm thickness"
 		(at 183.065 75.83 0)
