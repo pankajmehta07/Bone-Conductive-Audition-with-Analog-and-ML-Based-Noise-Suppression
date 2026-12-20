@@ -1,22 +1,16 @@
 \chapter{REMAINING TASKS}
 
-\section{Dataset Labelling (Partial)}
-Complete labelling of the collected audio frames into speech and transient noise categories to prepare the dataset for TinyML model training.
-
 % \section{Noise Gate}
 % Complete the implementation and optimization of the analog noise gate circuit for suppressing low-level background noise.
 
-\section{Model Training and Evaluation}
-Train the TinyML model using Tenso[rFlow, evaluate its detection accuracy, perform quantization, and deploy it to the STM32 using STM32Cube.AI.
+\section{Model Optimizaton and Deployment}
+The initial training of the TinyML model has been completed using TensorFlow. Further improvements will be made to enhance its detection accuracy and overall performance. The remaining work includes optimizing the trained model through quantization, evaluating its performance, and deploying it to the STM32 microcontroller using STM32Cube.AI. 
 
 \section{CAD Design}
-Complete the Computer-Aided Design (CAD) of the enclosure and mechanical arrangement of the system components.
-
-\section{Transducer and Amplifier Procurement}
-Procure the bone conduction transducer, LM386 audio amplifier, and other remaining hardware components required for the final prototype.
+The \gls{cad} of the system enclosure and mechanical arrangement of the components is pending. The design process will focus on developing a suitable enclosure to accommodate the electronic components while ensuring proper placement, protection, and assembly of the overall system.
 
 \section{Hardware-Software Integration}
-Integrate the analog front-end, STM32 firmware, TinyML model, and bone conduction output into a complete working system.
+The development of the analog front-end circuit and STM32 firmware is planned for the next implementation phase. Additionally, the integration of the TinyML model with the microcontroller will be carried out. These components will be interconnected with the bone conduction output to establish a complete and functional system.
 
 \section{System Testing and Validation}
-Test the prototype under different noise conditions to evaluate speech enhancement, transient noise suppression, latency, and overall system performance.
+Comprehensive testing and validation of the complete prototype remain to be carried out. The system will be evaluated under different noise conditions to assess speech enhancement, transient noise suppression, processing latency, and overall system performance.

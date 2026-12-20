@@ -14,6 +14,7 @@ The filter design started with a first-order passive RC configuration, which was
 
 For a passive RC section, the cutoff frequency is given by:
 \begin{equation}    
+    \label{eq:cutoff_frequency}
     f_c = \frac{1}{2\pi RC}
 \end{equation}
 For the high-pass section at \(100\,\text{Hz}\), with \(C = 100\,\text{nF}\) selected as a standard available value, the required resistance is:
@@ -69,14 +70,11 @@ Secondly, the op-amp stage acts as a buffer between the two filter sections. As 
 
 The complete filter consists of two cascaded Sallen-Key stages. The first stage is a second-order high-pass filter which sets the lower cutoff at 100 Hz. The second stage is a second-order low-pass filter setting the upper cutoff at 3.4 kHz. This configuration provides the buffering needed to eliminate inter-stage loading, while also keeping the passband gain at unity (0 dB).
 
-The LM324 operates on a single 5V supply. Because the audio signal is AC-centered around a DC bias point, a virtual ground reference of 2.5 V is established using a resistor voltage divider and stabilised with a bypass capacitor. This mid-supply bias allows the op-amp to faithfully amplify both the positive and negative half-cycles of the audio signal on a single-supply rail.
+The OPA1612 operates on a single 5V supply. Because the audio signal is AC-centered around a DC bias point, a virtual ground reference of 2.5 V is established using a resistor voltage divider and stabilised with a bypass capacitor. This mid-supply bias allows the op-amp to faithfully amplify both the positive and negative half-cycles of the audio signal on a single-supply rail.
 
 \subsubsection{High-Pass Stage: Lower Cutoff at 100 Hz}
 
-The high-pass stage uses two equal capacitors (C3 = C4 = 100 nF) and two equal resistors (R3 = R4 = 16 k$\Omega$). The cutoff frequency for the equal-component Sallen-Key high-pass configuration is:
-\[
-f_c = \frac{1}{2\pi RC}
-\]
+The high-pass stage uses two equal capacitors (C3 = C4 = 100 nF) and two equal resistors (R3 = R4 = 16 k$\Omega$). The cutoff frequency for the equal-component Sallen-Key high-pass configuration is given by equation \ref{eq:cutoff_frequency}:
 \[
 f_c = \frac{1}{2\pi \times 16,\!000 \times 100 \times 10^{-9}} \approx 99.5~\text{Hz}
 \]
@@ -86,10 +84,7 @@ The choice of C = 100 nF was made because 100 nF is an easily available standard
 
 \subsubsection{Low-Pass Stage: Upper Cutoff at 3.4 kHz}
 
-The low-pass stage uses two equal resistors (R1 = R2 = 4.7 k$\Omega$) and two equal capacitors (C1 = C2 = 10 nF). The cutoff frequency is:
-\[
-f_c = \frac{1}{2\pi RC}
-\]
+The low-pass stage uses two equal resistors (R1 = R2 = 4.7 k$\Omega$) and two equal capacitors (C1 = C2 = 10 nF). The cutoff frequency is given by equation \ref{eq:cutoff_frequency}:
 \[
 f_c = \frac{1}{2\pi \times 4,\!700 \times 10 \times 10^{-9}} \approx 3,\!386~\text{Hz}
 \]
@@ -165,7 +160,7 @@ Lastly, the passband flatness in the 2 stage filter, while acceptable, is not ma
 
 % Stage C implements the first high-pass Butterworth stage ($Q_1$ = 0.5412) using two equal capacitors of 100 nF and two resistors with values R1 = 6.04 k$\Omega$ and R2 = 41.2 k$\Omega$. The non-equal resistor ratio is what establishes the required Q for this pole pair.
 
-% Stage D implements the second high-pass Butterworth stage ($Q_2$ = 1.3066) using two equal capacitors of 10 nF and two resistors with values R1 = 147 k$\Omega$ and R2 = 174 k$\Omega$. The large resistor values in this stage arise from the high Q requirement: achieving $Q_2$ = 1.3066 requires a large ratio between the two resistors, and at 10 nF capacitance the absolute resistor values are pushed into the hundred-K$\Omega$ range. These high resistance values are within the LM324's input bias current specification and do not introduce significant error.
+% Stage D implements the second high-pass Butterworth stage ($Q_2$ = 1.3066) using two equal capacitors of 10 nF and two resistors with values R1 = 147 k$\Omega$ and R2 = 174 k$\Omega$. The large resistor values in this stage arise from the high Q requirement: achieving $Q_2$ = 1.3066 requires a large ratio between the two resistors, and at 10 nF capacitance the absolute resistor values are pushed into the hundred-K$\Omega$ range. These high resistance values are within the OPA1612's input bias current specification and do not introduce significant error.
 
 % Stage A implements the first low-pass Butterworth stage ($Q_1$ = 0.5412) using capacitors of 100 nF and 10 nF and resistors of R1 = 787 $\Omega$ and R2 = 2.8 k$\Omega$.
 
@@ -228,7 +223,7 @@ Lastly, the passband flatness in the 2 stage filter, while acceptable, is not ma
 
 \subsection{Active Sallen-Key Band-Pass Filter with Gain}
 
-The final band-pass filter implementation was developed to address the practical requirements identified during the evaluation of the previous filter configurations. It uses an LM324 quad operational amplifier to implement the filtering, signal buffering, DC biasing, and output amplification required for operation from a single 5 V supply. The circuit consists of a second-order Sallen-Key high-pass stage with a lower cutoff of approximately 100 Hz, a second-order Sallen-Key low-pass stage with an upper cutoff of approximately 3.4 kHz, and a final non-inverting amplification stage. 
+The final band-pass filter implementation was developed to address the practical requirements identified during the evaluation of the previous filter configurations. It uses an OPA1612 quad operational amplifier to implement the filtering, signal buffering, DC biasing, and output amplification required for operation from a single 5 V supply. The circuit consists of a second-order Sallen-Key high-pass stage with a lower cutoff of approximately 100 Hz, a second-order Sallen-Key low-pass stage with an upper cutoff of approximately 3.4 kHz, and a final non-inverting amplification stage. 
 
 \subsubsection{Circuit Configuration}
 
@@ -243,75 +238,311 @@ The high-pass stage uses C1=C2=100nF and R1=R2$\approx$16k$\Omega$. The output o
 
 \subsubsection{Output Amplification Stage}
 
-After band-pass filtering, the signal is amplified using the remaining LM324 amplifier configured as a non-inverting amplifier. The voltage gain is determined by R5 and R6:
+After band-pass filtering, the signal is amplified using the remaining OPA1612 amplifier configured as a non-inverting amplifier. The voltage gain is determined by R5 and R6:
 \[ Av = 1 + \frac{R6}{R5} \]
 Using R5=1k$\Omega$ and R6=3.3k$\Omega$:
 \[ Av = 1 + \frac{3.3k\Omega}{1k\Omega}  = 4.3 \]
 Therefore, the output amplitude is approximately 4.3 times the input amplitude within the passband, corresponding to approximately 12.7 dB of voltage gain.
 The gain stage compensates for attenuation introduced by the filtering stages and increases the signal level to a suitable range for the subsequent ADC/TinyML processing stage. Since the amplifier is referenced to VREF, the output remains centered around approximately 2.5V rather than around 0V.
 
-\section{Noise Gate Circuit Design}
+% \section{Noise Gate Circuit Design}
 
-An op-amp comparator serves as a precise voltage gate for an analog MEMS microphone by comparing the microphone's dynamic signal against a fixed reference threshold. The microphone outputs a tiny AC audio signal riding on a steady DC bias voltage (typically around 0.8V to 1.5V). By setting the op-amp's non-inverting input (+) to a matching 1.5V reference voltage, the circuit acts as a digital switch. When the microphone's output stays below this 1.5V threshold, the op-amp forces its output down to 0V (Ground), blocking the signal. The moment a sound causes the microphone voltage to peak above 1.5V, the op-amp instantly flips its output high to match the system power supply (typically 3.3V or 5V), cleanly signaling that the threshold has been crossed. Exact threshold tuning will be completed at the beginning of part B of our project.
+% An op-amp comparator serves as a precise voltage gate for an analog MEMS microphone by comparing the microphone's dynamic signal against a fixed reference threshold. The microphone outputs a tiny AC audio signal riding on a steady DC bias voltage (typically around 0.8V to 1.5V). By setting the op-amp's non-inverting input (+) to a matching 1.5V reference voltage, the circuit acts as a digital switch. When the microphone's output stays below this 1.5V threshold, the op-amp forces its output down to 0V (Ground), blocking the signal. The moment a sound causes the microphone voltage to peak above 1.5V, the op-amp instantly flips its output high to match the system power supply (typically 3.3V or 5V), cleanly signaling that the threshold has been crossed. Exact threshold tuning will be completed at the beginning of part B of our project.
 
 \section{Audio Dataset Preparation}
 
-To develop the TinyML model for transient noise detection, a custom audio dataset was created using recordings captured through commonly available devices such as a mobile phone or laptop. The recordings were recorded as a mono-channel audio at a sampling frequency of 16 kHz. The 16 kHz sampling rate is selected as it satisfies the Nyquist criterion, as the sample frequency 16kHz is more than twice the upper cutoff frequency of the band-pass filter which is 3.4 kHz, which ensures the full speech band is represented without aliasing. Mono channel capture was specified to match the single-channel input configuration of the STM32F401 ADC and to reduce memory and processing requirements during both dataset preparation and model training.
+The transient detector is trained on a dataset that combines the team’s own recordings with public audio corpora. A source manifest lists every recording, and a reproducible Python pipeline builds the dataset from it.
 
-\subsection{Recording Setup}
-
-Recordings were made through a mobile phone or laptop microphone in realistic acoustic conditions rather than a controlled environment. This was a deliberate decision as a model trained on clean studio audio would encounter a systematic mismatch when deployed in factory floors, workshops, and outdoor industrial settings where background noise and room reverberation are always present. Recording under realistic conditions makes the training distribution consistent with the deployment distribution, reducing covariate shift.
-
-Two categories of audio were recorded. The first consists of normal speech and background audio, forming the negative class (label 0). The second consists of recordings containing deliberate transient noise events such as sudden impacts, object drops, door slams, and sharp striking sounds which formed the positive class (label 1). Transient events were produced at varied intensities and distances from the microphone to expose the model to the amplitude variation it will encounter during deployment.
-
-\subsection{Annotation in Audacity}
-
-The recorded audio files were imported into Audacity for manual inspection and annotation. Each recording was visually inspected on the waveform display to identify transient events, which appear as sudden high-amplitude bursts with sharp onset and rapid decay, clearly distinguishable from the lower-amplitude envelope of continuous speech or background noise.
-
-Annotations were created using Audacity's label track feature, which adds a separate annotation layer beneath the waveform without modifying the audio data. For each transient event, a labeled region was drawn across the transient in the waveform view, producing an entry with a start time, end time, and label value. A label value of 1 was assigned to all transient events. Unlabeled regions were treated implicitly as class 0 during frame labeling. The label file format is tab-separated, with each row structured as:
-
-start\_time end\_time label
-
-For example, a transient between 5 and 10 seconds is represented as:
-
-5.000000 10.000000 1
-
-After annotation, the audio was exported as a 16 kHz 16-bit PCM WAV file, and the label track was exported separately using File → Export → Export Labels. Both files share the same base filename for unambiguous matching during processing.
+\subsection{Data Sources}
+Each recording is assigned to one of seven categories. Speech and noise recordings contain no transient events and serve as negative examples. Transient recordings contain labelled impulsive events.
 
 
-\subsection{Loading and Processing in Python}
 
-The exported WAV files and label files were loaded into Python using soundfile and pandas respectively and operations were performed using numpy. The audio waveform was read as a one-dimensional float array, and the label file was parsed to extract annotated transient regions as start and end time pairs. All time values were converted to sample indices by multiplying by the sampling rate of 16,000, ensuring all subsequent operations were performed in the sample domain to avoid floating-point rounding errors.
+\begin{table}[H]
+\caption{Sources of Audio Recordings}
+\label{tab:data-sources}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}
+{|
+>{\arraybackslash}Y|
+>{\arraybackslash}Y|
+>{\arraybackslash}Y|
+>{\arraybackslash}Y|}
+\hline
 
+\textbf{Category} & \textbf{Origin} & \textbf{Content}  & \textbf{Role} \\ \hline
+\text{own\_speech} & Team recordings  & Normal speech and background & Negative examples \\ \hline
+\text{own\_transients} & Team recordings & Impacts, object drops, door slams, sharp strikes & Labelled transient events \\ \hline
+\text{public\_speech} & LibriSpeech & Read speech & Negative examples; speech for noise mixing \\ \hline
+\text{public\_noise} & ESC-50 & Environmental background noise & Negative examples; backgrounds for mixing \\ \hline
+\text{public\_transients} & ESC-50 & Impact-type sound clips & Extra training context \\ \hline
+\text{test\_speech} & Separate held-out sessions & Speech & Test only \\ \hline
+\text{test\_transients} & Separate held-out sessions & Transient events & Test only \\ \hline
 
-\subsection{Frame Segmentation}
+\end{tabularx}
+\end{table}
 
-Each recording was segmented into fixed-duration frames of 10 ms to match the inference strategy of the embedded STM32F401 system. At 16 kHz, a 10 ms frame contains:
-\[
-\text{frame\_size} = 0.010 \times 16,\!000 = 160 \text{ samples}
-\]
-Frames were extracted with 50\% overlap, so each new frame begins 5 ms after the previous one:
-\[
-\text{hop\_size} = 160 \times 0.5 = 80 \text{ samples}
-\]
-The overlap ensures transient events near frame boundaries are fully captured by at least one frame. Without overlap, a transient onset falling at a frame boundary could be split such that neither frame contained sufficient energy for reliable classification. The total number of frames for a recording is:
-\begin{equation}    
-    \text{number\_of\_frames} =
-    \left\lfloor
-    \frac{\text{total\_samples} - \text{frame\_size}}
-    {\text{hop\_size}}
-    \right\rfloor + 1
+\subsection{Annotation and Review}
+
+Transient events in the team’s recordings were annotated in Audacity using label tracks, as described in the previous report. Each label file has one row per event, holding the start time, end time and label (1 for a transient). Overlapping labelled regions are merged into one event.
+
+Every recording carries a review status. A recording is marked reviewed only after the whole file has been annotated, so every unlabelled part of it can be trusted as negative. A reviewed file with an empty label file is therefore a valid negative recording. Public transient clips are not hand-labelled; their event regions are proposed by an automatic energy-based detector and padded by 20 ms before and 50 ms after. The event frames of these proposed regions are used as extra training positives, which raises the number of training events from 178 hand-labelled events to about 1,620 including augmented copies. The uncertain rest of each clip is left out of the loss, and proposed events are never used for validation, threshold selection or testing.
+
+\subsection{Source-Level Data Split}
+\label{sec:label-alignment}
+
+The data is split into training, validation and test sets at the level of whole recordings, before any framing or augmentation. Overlapping frames and augmented copies of the same recording are very similar, so splitting at the frame level would place near-identical data in both training and test sets and inflate the results.
+
+Recordings are grouped by recording session, and each session is assigned to exactly one split. Held-out test sessions are fixed to the test set. The remaining sessions are randomly divided into training (80\%) and validation (20\%) with a fixed random seed of 42. The build audit confirms that no session group or file is shared between splits.
+
+\subsection{Label Alignment}
+
+The label start of every reviewed event was compared with the point where the sound energy actually rises: the first point within 20~dB of the event's peak and at least 12~dB above the background. In all three splits, labels start a consistent 25--30~ms before the sound. This is a labelling habit, not an error, and it is the same across training, validation and test. Detection latency is therefore measured from the energy onset rather than the label start, and training uses only the frames after the onset (Section~\ref{sec:supervision-masks}). A few labels starting 47--119~ms early and three recordings containing digital silence were flagged for review.
+
+\section{Preprocessing and Feature Extraction}
+\label{sec:preprocessing}
+\subsection{Signal Conditioning}
+\label{sec:signal-conditioning}
+Each recording is converted to mono at 16~kHz and passed through a digital model
+of the board's analog front end, built from its component values: the microphone
+coupling network, the Sallen-Key
+high-pass and the Sallen-Key low-pass.
+
+Each stream is then scaled to a random peak level, drawn log-uniformly between 0.02 and 1.5 of full scale, so the model sees quiet and loud versions of every sound. Noise shaped by the same front end is added at a random level between $-75$ and $-60$~dBFS, because the real microphone and ADC always produce some hiss and never perfect digital silence. Finally, the signal is clipped at full scale and quantised to 12 bits, as in the STM32F411 ADC. Streams scaled above full scale therefore clip, as a loud impact does on the device.
+
+\subsection{Data Augmentation}
+\label{sec:augmentation}
+
+Augmentation is applied to the training and validation sets only. Background audio is always drawn from the same split as the foreground, so no audio crosses between splits.
+
+\textbf{Speech-in-noise mixing:} each reviewed speech recording is mixed with a randomly selected segment of reviewed public background noise, at a signal-to-noise ratio drawn uniformly from 0 to 20~dB. The noise gain $g$ is set from the RMS levels of the speech $s$ and noise $n$:
+\begin{equation}
+g = \frac{S_{\mathrm{rms}}}{N_{\mathrm{rms}}} \times 10^{-\mathrm{SNR}/20},
+\qquad x_{\mathrm{mix}} = s + g\,n
+\label{eq:snr-mixing}
 \end{equation}
 
-\subsection{Frame-Level Labeling}
+\textbf{Transient scenes:} each public transient clip is placed after a 0.5~s lead-in of background audio (speech or noise from the same split). The background is scaled so the clip's loudest frame is 6--40~dB above it. Two such scenes are made per clip. Frames that lie entirely within the lead-in are trusted negative examples.
 
-Frame labels were generated by comparing each frame's sample range against the annotated transient regions. A frame spanning indices [frame\_start, frame\_end) is assigned label 1 if any annotated region [region\_start, region\_end) satisfies:
-\[
-\text{frame\_start} < \text{region\_end} 
-\text{ and }
-\text{frame\_end} > \text{region\_start}
-\]
-Otherwise the frame is assigned label 0. This overlapping condition is intentionally permissive as boundary frames containing only the onset or tail of a transient are still labeled 1. This trains the model to trigger the mute circuit slightly before and after each event, which is the safer failure mode: a few extra milliseconds of muted output causes negligible speech loss, whereas passing a transient onset through to the bone conduction actuator defeats the detection system entirely.
+\subsection{Framing and Labelling}
+\label{sec:framing}
+
+Each stream is split into frames of 160 samples (10~ms) with a hop of 80 samples (5~ms). A frame is labelled 1 if it overlaps any labelled transient region, using the overlap condition given in the previous report. All frames are kept, including silence.
+
+\subsection{Feature Extraction}
+\label{sec:features}
+
+The model does not use raw samples. Nine features are computed for each frame instead. All of them are causal: they use only the current and earlier frames, so the firmware can compute them in real time.
+
+\begin{table}[H]
+\centering
+\caption{Frame features}
+\label{tab:features}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Feature} & \textbf{Description} \\ \hline
+\text{log10\_rms} & Logarithm of the frame's RMS level  \\ \hline
+\text{peak} & Largest absolute sample value in the  frame \\ \hline
+\text{crest} & Crest factor: peak divided by RMS \\  \hline
+\text{hf\_ratio} & Mean absolute difference between  consecutive samples divided by RMS; rises with high-frequency content \\ \hline
+\text{zcr} & Zero-crossing rate: fraction of adjacent  samples that change sign \\ \hline
+\text{rise\_vs\_median} & Frame level (dB) minus the median level of the frames 4 to 40 back \\ \hline
+\text{rise\_vs\_min} & Frame level (dB) minus the  lowest level of the previous 40 frames \\ \hline
+\text{rise\_1} & Frame level (dB) minus the previous  frame's level \\ \hline
+\text{rise\_3} & Frame level (dB) minus the level  three frames back \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Supervision Masks}
+\label{sec:supervision-masks}
+
+Two masks are stored with the labels. The training mask marks frames whose labels can be trusted for training: frames from reviewed recordings, the event frames of proposed public events, and the lead-in frames of transient scenes. The evaluation mask contains reviewed frames only and is used for validation, threshold selection and testing. Frames outside the masks still form part of the input history.
+
+During training, only the first 30~ms of each event after its energy onset count as positives. The label slack before the onset and the tail of the event are left out of the loss, which teaches the model to fire at the start of a transient. Validation and test frame metrics use the same onset window.
+
+\subsection{Dataset Outputs}
+\label{sec:dataset-outputs}
+
+The pipeline exports five files: a compressed NumPy archive, a per-frame metadata CSV, a source list with file hashes, an event table, and an audit report in JSON. The audit records the split sizes and confirms that no data overlaps between splits.
+
+\begin{table}[H]
+\centering
+\caption{Dataset split summary}
+\label{tab:split-summary}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|r|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Split} & \textbf{Frames} & \textbf{Labelled transient frames} & \textbf{Events} & \textbf{Evaluated duration} \\
+\hline
+Training & 4,123,195 & 61,448 & 178 reviewed (890 with augmented copies) + $\approx 730$ proposed & -- \\
+\hline
+Validation & 777,099 & 10,507 (2,053 reviewed) & 57 reviewed (proposed events not scored) & 60.5 min \\
+\hline
+Test & 185,924 & 3,024 & 93 reviewed & 15.4 min (8.6 min speech) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Dataset Implementation}
+
+\subsection{Recording and Labelling}
+Each session is recorded in one room with one setup, and contains both speech and transients where possible. Each transient is labelled in Audacity from just before the sound until it has died away, with one label per event. At least 0.5 s is left before the first event of each recording, because the first 200 ms are needed as feature history.
+
+\subsection{Split Management}
+A manifest lists every recording with its category, recording session, split and review status. All recordings from the same session go to the same split, and held-out sessions always go to the test set. New recordings are assigned to training or validation by a seeded random draw. Splits are saved after each build, so adding new recordings never moves an existing one to a different split.
+
+\subsection{Label Quality and Audit}
+Each label start is compared with the measured sound onset, and unusually early labels or recordings containing digital silence are flagged for correction. Each build also produces an audit report. The audit for the current build confirms that no recording session or identical file appears in more than one split. It also notes two limitations: five training events fall inside the 200 ms warm-up period and cannot be used, and the test set has slightly fewer than 100 events
+
+\section{Audio Processing Implementation}
+Each recording is converted into the signal the board would deliver to its ADC, then into feature frames. The same steps are applied to every split:
+\begin{enumerate}
+    \item Load: convert to mono and resample to 16 kHz.
+    \item Front-end model: apply a digital copy of the board's analog filters
+    \item Level: scale to a random peak level between 0.02 and 1.5 of full scale.
+    \item Noise floor: add low-level noise (-75 to -60 dBFS) so the data never contains digital silence. 
+    \item ADC: clip at full scale and quantise to 12 bits.
+    \item Features: split into 10 ms frames with a 5 ms hop and compute the nine features 
+\end{enumerate}
+Speech recordings are also mixed with background noise at 0-20 dB SNR. Public transient clips are each placed after a short lead-in of background audio.
+
+Two augmentations are applied to the training set only:
+\begin{itemize}
+    \item Transient in speech: each transient recording is mixed with speech so events sit 0-20 dB above the speech level, giving 3 copies per recording.
+    \item Room reverberation: a simulated room echo (RT60 of 0.2-0.8 s) is added to every transient recording and to a quarter of the speech recordings.
+\end{itemize}
+
+\section{Model Development}
+\label{sec:model-development}
+
+\subsection{Choice of Model}
+\label{sec:model-choice}
+
+A transient is defined less by the content of a single frame than by a sudden change compared with what came before. The detector therefore uses a \gls{gru} network, which reads a sequence of recent feature frames and keeps an internal memory of them. The model receives 40 consecutive feature frames, covering 200~ms of audio at a 5~ms hop, and predicts the label of the last frame in the sequence. Sequences are never allowed to cross from one recording into another.
+\begin{equation}
+\text{History} = (40 - 1) \times 5~\text{ms} + 10~\text{ms} = 205~\text{ms}
+\label{eq:history}
+\end{equation}
+
+\subsection{Architecture}
+\label{sec:architecture}
+\begin{table}[H]
+\centering
+\caption{GRU model architecture}
+\label{tab:architecture}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|r|}
+\hline
+\textbf{Layer} & \textbf{Configuration} & \textbf{Output shape} & \textbf{Parameters} \\
+\hline
+Input & 40 frames $\times$ 9 features & $40 \times 9$ & 0 \\ \hline
+GRU & 8 units, tanh activation, sigmoid gates & 8 & 456 \\ \hline
+Dense  & 8 units, ReLU & 8 & 72 \\ \hline
+Output & 1 unit, sigmoid & 1 & 9 \\ \hline
+\multicolumn{3}{|l|}{\textbf{Total}} & \textbf{537} \\ \hline
+\end{tabularx}
+\end{table}
+
+A GRU layer has three gates, each with input weights, recurrent weights and two
+bias vectors. For $n_{\mathrm{in}} = 9$ inputs and $u = 8$ units:
+\begin{equation}
+P_{\mathrm{GRU}} = 3\left[u\,(n_{\mathrm{in}} + u) + 2u\right]
+= 3\left[8\,(9 + 8) + 2 \times 8\right] = 456
+\label{eq:gru-params}
+\end{equation}
+
+\subsection{Training}
+The model is trained with binary cross-entropy loss on 547,717 sequence endpoints, of which 9,459 are positive onset-window frames. Every positive endpoint is kept, together with every negative within 0.5 s of an event and a random 10\% of the remaining negatives. This concentrates training on the hard cases around events while keeping memory use low. Positive endpoints are weighted by the ratio of negatives to positives, capped at 30:
+\begin{equation} w_0 = 1, \qquad w_1 = \min\left(\frac{N_{neg}}{N_{pos}},\ 30\right) = 30 \end{equation}
+Transient frames make up less than 0.2\% of the data, so accuracy is not used to monitor training: a model that never fires would already score above 99.8\%. After every epoch, the model is instead scored on the validation set by its event recall at no more than 3 false alarms per minute, plus a small bonus for events caught within 15 ms of their onset. Early stopping and learning-rate reduction follow this score.
+\begin{table}[H]
+\centering
+\caption{Training Settings}
+\label{tab:model_parameters}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Setting} & \textbf{Value} \\ \hline
+Optimiser & Adam, initial learning rate 0.001  \\ \hline
+Batch size & 256 sequences \\ \hline
+Maximum epochs & 40 \\  \hline
+Early stopping & Validation event score, patience 7 epochs, at least 3 epochs, best weights restored \\ \hline
+Learning-rate reduction & Halved after 3 epochs without improvement, minimum 0.00001 \\ \hline
+Seeds & 42, 1, 2, 3, 4 (deterministic training) \\ \hline
+\end{tabularx}
+\end{table}
+Five models were trained with seeds 42, 1, 2, 3 and 4 in deterministic mode, so each run can be repeated exactly. They ran for 15-23 epochs, with best epochs between 7 and 15; the selected run took about 6 minutes (357 s). The best seed is chosen on validation only, by event recall and then by fewer false alarms; seed 4 was selected. 
+
+\section{Machine Learning Implementation}
+The model is built, trained and evaluated in Python with TensorFlow/Keras, using Jupyter notebooks for dataset building, label checking and training.
+
+\subsection{Onset Rule}
+The onset of each event is the first frame within 20 dB of its peak and at least 12 dB above the background noise just before it. This onset decides which frames are trained as positive and is the reference point for measuring latency. An earlier version of the rule had no background condition, so it placed the onset of quiet events too early. Adding the condition raised onset recall on the test set from 60.7\% to 90.7\%.
+
+\subsection{Training, Selection and Export}
+Five models are trained with different random seeds. Each is scored after every epoch on the validation set by its event recall at a fixed false-alarm rate. The model with the best validation result is selected, and the test set is never used for this choice. Detection thresholds are also chosen on the validation set, and each operating point is then evaluated once on the test set. The final model is exported to TensorFlow Lite in both float and 8-bit integer form for deployment on the STM32.
+
+\section{\acrshort{pcb} Design and Implementation}
+
+The schematic design for the primary functional blocks of the assistive hearing system has been completed and has successfully passed the Design Rule Check (DRC), ensuring compliance with electrical and manufacturing constraints. The integrated schematic includes the microphone, band-pass filter based on the OPA1612, the STM32F411 microcontroller unit with its programming interface, and the audio power amplification stage featuring the MAX98306 Class-D amplifier. While the \acrshort{pcb} routing is currently in progress, the design of the power supply section, specifically the battery charging and management circuitry, is still under development and will be integrated in the next design iteration.
+
+% To develop the TinyML model for transient noise detection, a custom audio dataset was created using recordings captured through commonly available devices such as a mobile phone or laptop. The recordings were recorded as a mono-channel audio at a sampling frequency of 16 kHz. The 16 kHz sampling rate is selected as it satisfies the Nyquist criterion, as the sample frequency 16kHz is more than twice the upper cutoff frequency of the band-pass filter which is 3.4 kHz, which ensures the full speech band is represented without aliasing. Mono channel capture was specified to match the single-channel input configuration of the STM32F411 ADC and to reduce memory and processing requirements during both dataset preparation and model training.
+
+% \subsection{Recording Setup}
+
+% Recordings were made through a mobile phone or laptop microphone in realistic acoustic conditions rather than a controlled environment. This was a deliberate decision as a model trained on clean studio audio would encounter a systematic mismatch when deployed in factory floors, workshops, and outdoor industrial settings where background noise and room reverberation are always present. Recording under realistic conditions makes the training distribution consistent with the deployment distribution, reducing covariate shift.
+
+% Two categories of audio were recorded. The first consists of normal speech and background audio, forming the negative class (label 0). The second consists of recordings containing deliberate transient noise events such as sudden impacts, object drops, door slams, and sharp striking sounds which formed the positive class (label 1). Transient events were produced at varied intensities and distances from the microphone to expose the model to the amplitude variation it will encounter during deployment.
+
+% \subsection{Annotation in Audacity}
+
+% The recorded audio files were imported into Audacity for manual inspection and annotation. Each recording was visually inspected on the waveform display to identify transient events, which appear as sudden high-amplitude bursts with sharp onset and rapid decay, clearly distinguishable from the lower-amplitude envelope of continuous speech or background noise.
+
+% Annotations were created using Audacity's label track feature, which adds a separate annotation layer beneath the waveform without modifying the audio data. For each transient event, a labeled region was drawn across the transient in the waveform view, producing an entry with a start time, end time, and label value. A label value of 1 was assigned to all transient events. Unlabeled regions were treated implicitly as class 0 during frame labeling. The label file format is tab-separated, with each row structured as:
+
+% start\_time end\_time label
+
+% For example, a transient between 5 and 10 seconds is represented as:
+
+% 5.000000 10.000000 1
+
+% After annotation, the audio was exported as a 16 kHz 16-bit PCM WAV file, and the label track was exported separately using File → Export → Export Labels. Both files share the same base filename for unambiguous matching during processing.
+
+% \subsection{Loading and Processing in Python}
+
+% The exported WAV files and label files were loaded into Python using soundfile and pandas respectively and operations were performed using numpy. The audio waveform was read as a one-dimensional float array, and the label file was parsed to extract annotated transient regions as start and end time pairs. All time values were converted to sample indices by multiplying by the sampling rate of 16,000, ensuring all subsequent operations were performed in the sample domain to avoid floating-point rounding errors.
+
+
+% \subsection{Frame Segmentation}
+
+% Each recording was segmented into fixed-duration frames of 10 ms to match the inference strategy of the embedded STM32F411 system. At 16 kHz, a 10 ms frame contains:
+% \[
+% \text{frame\_size} = 0.010 \times 16,\!000 = 160 \text{ samples}
+% \]
+% Frames were extracted with 50\% overlap, so each new frame begins 5 ms after the previous one:
+% \[
+% \text{hop\_size} = 160 \times 0.5 = 80 \text{ samples}
+% \]
+% The overlap ensures transient events near frame boundaries are fully captured by at least one frame. Without overlap, a transient onset falling at a frame boundary could be split such that neither frame contained sufficient energy for reliable classification. The total number of frames for a recording is:
+% \begin{equation}    
+%     \text{number\_of\_frames} =
+%     \left\lfloor
+%     \frac{\text{total\_samples} - \text{frame\_size}}
+%     {\text{hop\_size}}
+%     \right\rfloor + 1
+% \end{equation}
+
+% \subsection{Frame-Level Labeling}
+
+% Frame labels were generated by comparing each frame's sample range against the annotated transient regions. A frame spanning indices [frame\_start, frame\_end) is assigned label 1 if any annotated region [region\_start, region\_end) satisfies:
+% \[
+% \text{frame\_start} < \text{region\_end} 
+% \text{ and }
+% \text{frame\_end} > \text{region\_start}
+% \]
+% Otherwise the frame is assigned label 0. This overlapping condition is intentionally permissive as boundary frames containing only the onset or tail of a transient are still labeled 1. This trains the model to trigger the mute circuit slightly before and after each event, which is the safer failure mode: a few extra milliseconds of muted output causes negligible speech loss, whereas passing a transient onset through to the bone conduction actuator defeats the detection system entirely.
 
 
 % \subsection{Class Imbalance}
@@ -321,10 +552,10 @@ Otherwise the frame is assigned label 0. This overlapping condition is intention
 % To address this, class weights are applied during training using TensorFlow's class\_weight argument in model.fit(). The weight assigned to class 1 is set proportional to the inverse of the class 1 frequency, ensuring each transient frame contributes the same total gradient magnitude as a proportional number of class 0 frames. This forces the model to penalise misclassification of transient events equally to misclassification of speech frames regardless of their relative frequency in the dataset.
 
 
-\subsection{Export Format}
+% \subsection{Export Format}
 
-The processed frames and labels were exported in two formats. The primary format is NumPy binary files (.npy): one file stores the frame data as a two-dimensional float32 array of shape (number\_of\_frames, 160), normalised to [-1.0, 1.0] by dividing by 32,768, and a second file stores the labels as a one-dimensional int8 array of shape (number\_of\_frames,).
+% The processed frames and labels were exported in two formats. The primary format is NumPy binary files (.npy): one file stores the frame data as a two-dimensional float32 array of shape (number\_of\_frames, 160), normalised to [-1.0, 1.0] by dividing by 32,768, and a second file stores the labels as a one-dimensional int8 array of shape (number\_of\_frames,).
 
-The secondary format is a CSV metadata file where each row records the frame index, start time in seconds, end time in seconds, source recording filename, and assigned label. This file allows individual frames to be traced to their source recording for error analysis, and provides a human-readable record of the dataset composition without requiring the full NumPy arrays to be loaded.
+% The secondary format is a CSV metadata file where each row records the frame index, start time in seconds, end time in seconds, source recording filename, and assigned label. This file allows individual frames to be traced to their source recording for error analysis, and provides a human-readable record of the dataset composition without requiring the full NumPy arrays to be loaded.
 
-The complete pipeline from raw WAV and label files to the NumPy and CSV outputs is implemented as a single reproducible Python script, ensuring the dataset can be regenerated identically if any processing parameter is revised during development.
+% The complete pipeline from raw WAV and label files to the NumPy and CSV outputs is implemented as a single reproducible Python script, ensuring the dataset can be regenerated identically if any processing parameter is revised during development.

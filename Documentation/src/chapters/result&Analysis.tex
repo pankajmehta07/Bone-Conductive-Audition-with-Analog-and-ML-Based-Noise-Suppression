@@ -1,5 +1,6 @@
 \chapter{RESULTS AND ANALYSIS}
 
+\section{Filter Performance Evaluation}
 A comparative evaluation of active and passive band-pass filter topologies was conducted for the analog input stage of a MEMS microphone audio acquisition system. The target passband was 100 Hz to 3.4 kHz, and the magnitude response of each filter was measured directly from FFT acquisitions.
 
 The measured gain values (in dB) are summarised in the following table.
@@ -31,7 +32,7 @@ The measured gain values (in dB) are summarised in the following table.
 4000 & $-6.4$  & -- \\ \hline
 \end{tabularx}
 \end{table}
-The active filter exhibited a flat in-band response, with gain remaining within $\pm$1.6 dB from 320 Hz to 2 kHz and falling only to -3.2 dB at the upper edge of the band. In contrast, the passive filter demonstrated substantial attenuation throughout the entire passband, with the peak gain at 600 Hz reaching only -3.2 dB and typical levels between -4.8 and -7.2 dB across most of the band. This significant loss of signal energy would degrade the signal-to-noise ratio and push the microphone output below the optimal range of the following analogue-to-digital converter, necessitating an additional preamplifier stage and increasing overall system complexity.
+The active filter exhibited a flat in-band response, with gain remaining within $\pm$1.6 dB from 320 Hz to 2 kHz and falling only to -3.2 dB at the upper edge of the band. In contrast, the passive filter demonstrated substantial attenuation throughout the entire passband, with the peak gain at 600 Hz reaching only -3.2 dB and typical levels between -4.8 and -7.2 dB across most of the band. This significant loss of signal energy would degrade the signal-to-noise ratio and push the microphone output below the optimal range of the following \gls{adc}, necessitating an additional preamplifier stage and increasing overall system complexity.
 
 The frequency responses of both designed filters have been visualized below:
 \begin{figure}[H]
@@ -77,7 +78,7 @@ Based on these results, the passive topology is considered sub-optimal for this 
 4500 & 1.18 & 9.39  \\ \hline
 \end{tabularx}
 \end{table}
-The results show that the final active filter provides adequate gain across the intended speech band while attenuating frequencies outside it. The gain increases from -4.43 dB at 80 Hz to 4.86 dB at 120 Hz, which confirms attenuation below the lower cutoff. Within the passband, the gain reaches 12 dB at 320 Hz and peaks at approximately 15.19 dB at 1.2 kHz, remaining above 13 dB up to 2 kHz. Beyond the upper cutoff, the gain gradually decreases to 11.24 dB at 3.4 kHz and 9.39 dB at 4.5 kHz, demonstrating the expected high-frequency attenuation. Overall, the results confirm the intended band-pass behaviour while providing sufficient signal amplification for the ADC stage. 
+The results show that the final active filter provides adequate gain across the intended speech band while attenuating frequencies outside it. The gain increases from -4.43 dB at 80 Hz to 4.86 dB at 120 Hz, which confirms attenuation below the lower cutoff. Within the passband, the gain reaches 12 dB at 320 Hz and peaks at approximately 15.19 dB at 1.2 kHz, remaining above 13 dB up to 2 kHz. Beyond the upper cutoff, the gain gradually decreases to 11.24 dB at 3.4 kHz and 9.39 dB at 4.5 kHz, demonstrating the expected high-frequency attenuation. Overall, the results confirm the intended band-pass behaviour while providing sufficient signal amplification for the \gls{adc} stage. 
 
 The frequency responses of the final filter has been visualized below:
 \begin{figure}[H]
@@ -86,3 +87,102 @@ The frequency responses of the final filter has been visualized below:
     \caption{Active Band-Pass Filter with Gain Frequency Response}
     \label{fig:active_filter_with_gain_frequency_response}
 \end{figure}
+
+\section{Transient Detection Results}
+\label{sec:transient-results}
+
+\subsection{Evaluation Metrics}
+\label{sec:eval-metrics}
+The detector is evaluated on events rather than individual frames, since this
+reflects what the user hears:
+\begin{itemize}
+  \item \textbf{Event recall:} the fraction of transient events in which the
+        detector fires at least once.
+  \item \textbf{Onset recall:} the fraction of events detected within 15~ms of
+        the sound's onset.
+  \item \textbf{False alarms per minute:} detections more than 50~ms away from
+        any labelled event, divided by the evaluated duration.
+  \item \textbf{Time muted by false alarms:} the share of time the output is muted wrongly, with each false alarm muting for aprroximately 50 ms.
+\end{itemize}
+
+\subsection{Results of the Model}
+\label{sec:model-results}
+The model is evaluated at its default threshold of 0.9890, chosen on the
+validation set.
+\begin{table}[H]
+\centering
+\caption{Detection results of the final model}
+\label{tab:detection-results}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|*{5}{>{\centering\arraybackslash}X|}}
+\hline
+\textbf{Split} & \textbf{Events detected} & \textbf{Detected within 15~ms of onset}
+& \textbf{False alarms / min} & \textbf{False alarms / min of speech}
+& \textbf{Time muted} \\
+\hline
+Validation & 96.5\% & 96.5\% & 2.5 & 2.6 & 0.21\% \\
+\hline
+Test & 96.8\% & 96.8\% & 6.9 & 12  & 0.57\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Trade-off Between Detection and False Alarms}
+\label{sec:tradeoff}
+Raising the threshold reduces false alarms at the cost of missing more events.
+Selected operating points, with thresholds chosen on the validation set, are
+given in Table~\ref{tab:operating-points}.
+\begin{table}[H]
+\centering
+\caption{Operating points of the final model}
+\label{tab:operating-points}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|*{6}{>{\centering\arraybackslash}X|}}
+\hline
+\textbf{Threshold} & \textbf{Val. recall} & \textbf{Val. false alarms / min}
+& \textbf{Test recall} & \textbf{Test onset recall}
+& \textbf{Test false alarms / min} & \textbf{Test time muted} \\
+\hline
+0.9981 & 91.2\% & 0.35 & 84.9\% & 84.9\% & 1.6  & 0.14\% \\
+\hline
+0.9965 & 93.0\% & 0.74 & 93.5\% & 92.5\% & 3.4  & 0.28\% \\
+\hline
+0.9890 & 96.5\% & 2.5  & 96.8\% & 96.8\% & 6.9  & 0.57\% \\
+\hline
+0.9725 & 96.5\% & 4.9  & 96.8\% & 96.8\% & 10.6 & 0.88\% \\
+\hline
+\end{tabularx}
+\end{table}
+A threshold of 0.9965 halves the false alarms of the default, to 3.4 per minute,
+while still detecting 93.5\% of events and 92.5\% at their onset. Smoothing the
+output over several frames was also tested. It lowered false alarms by a similar
+amount but delayed detection, so no smoothing is used.
+
+\subsection{Repeatability}
+\label{sec:repeatability}
+All five seeds were evaluated on the 93-event test set at their own training
+threshold (3 false alarms per minute on validation):
+\begin{table}[H]
+\centering
+\caption{Test results across five training seeds}
+\label{tab:seed-results}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Test metric} & \textbf{Mean $\pm$ std across 5 seeds} & \textbf{Range} \\
+\hline
+Event recall & $95.7 \pm 1.1\%$ & 94.6--96.8\% \\
+\hline
+Onset recall & $95.7 \pm 1.1\%$ & 94.6--96.8\% \\
+\hline
+False alarms per minute & $6.5 \pm 1.3$ & 4.3--7.5 \\
+\hline
+Time muted & $0.55 \pm 0.11\%$  & 0.36--0.63\% \\
+\hline
+\end{tabular}
+\end{table}
+Detection varies by at most two events between seeds, and every seed catches its
+events at the onset. The false-alarm rate varies more, and the seed chosen on
+validation (seed 4) is not the one with the fewest test false alarms.
