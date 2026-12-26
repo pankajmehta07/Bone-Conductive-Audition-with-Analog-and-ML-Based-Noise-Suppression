@@ -6553,10 +6553,6 @@
 		(uuid "fc551dae-64ea-4508-af24-e1d84d47c62b")
 	)
 	(no_connect
-		(at 308.61 85.09)
-		(uuid "065bf8d1-3b9e-4c20-bd61-98ec580a571e")
-	)
-	(no_connect
 		(at 262.89 95.25)
 		(uuid "1766d9e9-0d6c-41d8-a962-ecc63dad79f6")
 	)
@@ -6567,10 +6563,6 @@
 	(no_connect
 		(at 356.87 62.23)
 		(uuid "24a07daa-3497-405f-94d2-5926f0549bb4")
-	)
-	(no_connect
-		(at 308.61 90.17)
-		(uuid "2b2baf3c-f08c-4704-a22a-eccb0ad8170f")
 	)
 	(no_connect
 		(at 35.56 63.5)
@@ -6609,16 +6601,8 @@
 		(uuid "60fa1e76-66ff-4cf9-bf45-b2b02885eb75")
 	)
 	(no_connect
-		(at 308.61 97.79)
-		(uuid "616f5d0b-2468-47f5-baf6-fbda52c82e98")
-	)
-	(no_connect
 		(at 273.05 39.37)
 		(uuid "65f76012-dbd2-4453-a987-494fd8dd9e7c")
-	)
-	(no_connect
-		(at 308.61 87.63)
-		(uuid "7b8d49f3-f7ea-4a55-9d64-4edb7fc9017c")
 	)
 	(no_connect
 		(at 35.56 66.04)
@@ -6627,10 +6611,6 @@
 	(no_connect
 		(at 308.61 102.87)
 		(uuid "86c58543-da2d-4a22-8af2-de352fd3fb3b")
-	)
-	(no_connect
-		(at 308.61 92.71)
-		(uuid "882cc793-a2de-4156-9169-dbb00b06ad1d")
 	)
 	(no_connect
 		(at 308.61 77.47)
@@ -6679,10 +6659,6 @@
 	(no_connect
 		(at 262.89 120.65)
 		(uuid "d431ff2e-7ae1-4622-859c-b43f048a2cd5")
-	)
-	(no_connect
-		(at 308.61 95.25)
-		(uuid "d6d58f9b-f48b-405f-9539-6a8ef6fb3872")
 	)
 	(no_connect
 		(at 308.61 107.95)
@@ -10138,6 +10114,16 @@
 		)
 		(uuid "08a95f82-1aee-4074-8f1f-c7ef82c782ab")
 	)
+	(label "PIN_SCL"
+		(at 308.61 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0c6f1d78-1ed4-4d0b-b1e4-86cc93743c76")
+	)
 	(label "GND"
 		(at 401.32 212.09 0)
 		(effects
@@ -10247,6 +10233,16 @@
 			(justify right bottom)
 		)
 		(uuid "26170d5c-aea6-4fba-b102-d31554a62261")
+	)
+	(label "PIN_CD"
+		(at 308.61 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "39ba6608-b112-40ff-8c5f-0db4661c27c5")
 	)
 	(label "CBSET"
 		(at 396.24 105.41 0)
@@ -10367,6 +10363,16 @@
 			(justify right bottom)
 		)
 		(uuid "68d450c5-9682-493a-9ede-8145804977ae")
+	)
+	(label "PIN_SDA"
+		(at 308.61 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "68eb8701-44c6-4867-8513-a0c4513b9a76")
 	)
 	(label "VBUS"
 		(at 396.24 102.87 0)
@@ -10518,6 +10524,16 @@
 		)
 		(uuid "a2168409-6814-4fc4-aca1-702bb214e29b")
 	)
+	(label "PIN_STAT"
+		(at 308.61 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4d5db2d-5443-4bb0-aabd-bb12b4c0d3e2")
+	)
 	(label "3v3"
 		(at 463.55 105.41 180)
 		(effects
@@ -10588,6 +10604,16 @@
 		)
 		(uuid "cb38c3df-42dd-4cf7-a61c-94c7f5c177ba")
 	)
+	(label "PIN_~PG"
+		(at 308.61 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d6230fde-1744-4988-9739-6692874b4321")
+	)
 	(label "REGN"
 		(at 433.07 152.4 180)
 		(effects
@@ -10597,6 +10623,16 @@
 			(justify right bottom)
 		)
 		(uuid "d7721f2f-4f4f-4936-a01c-8a9d2cd8f88c")
+	)
+	(label "PIN_~INT"
+		(at 308.61 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d858309e-8e91-4355-8e58-c854f727c38a")
 	)
 	(label "BAT"
 		(at 438.15 106.68 0)
@@ -12347,7 +12383,7 @@
 			(uuid "0a4a885c-fb3b-470e-8e56-c389b6480ebd")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "#FLG05")
 					(unit 1)
@@ -12452,7 +12488,7 @@
 			(uuid "13ddde1b-d32a-4e25-9245-be927750b835")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U3")
 					(unit 1)
@@ -12519,7 +12555,7 @@
 			(uuid "4a9bd1bb-86f7-469d-b738-c75157314a9b")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C2B1")
 					(unit 1)
@@ -12585,7 +12621,7 @@
 			(uuid "947dbfd7-c1bb-4b20-96e9-b566956a34fb")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "#PWR01")
 					(unit 1)
@@ -12651,7 +12687,7 @@
 			(uuid "1c555927-cf72-4c77-bb8f-03f98e24eff3")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_B1")
 					(unit 1)
@@ -12714,7 +12750,7 @@
 			(uuid "85d2e8f0-d344-47f7-a65e-b39749150d05")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "DEBUG1")
 					(unit 1)
@@ -12781,7 +12817,7 @@
 			(uuid "70db6e05-23d1-4e55-8174-69c51f3e77f7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R10")
 					(unit 1)
@@ -12848,7 +12884,7 @@
 			(uuid "d1485746-85eb-49ef-b00f-456d041e8492")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C19")
 					(unit 1)
@@ -12917,7 +12953,7 @@
 			(uuid "9eea2533-1309-4ba0-b206-dc1f37e94f2e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R51")
 					(unit 1)
@@ -12984,7 +13020,7 @@
 			(uuid "325ca9c4-3c77-42a1-99ed-fc956dd51103")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R15A1")
 					(unit 1)
@@ -13051,7 +13087,7 @@
 			(uuid "e2b89bd6-c6ba-4938-8861-8b94a8268c89")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C11")
 					(unit 1)
@@ -13117,7 +13153,7 @@
 			(uuid "25fd95d8-f720-4abd-9a60-49d1e8098e78")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_ADC1")
 					(unit 1)
@@ -13183,7 +13219,7 @@
 			(uuid "d687a2f7-d33a-4a58-b1f1-cbfa0fd7cf24")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C1")
 					(unit 1)
@@ -13264,7 +13300,7 @@
 			(uuid "4393b908-478a-4051-8037-ae6dd0a1b668")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "MK1")
 					(unit 1)
@@ -13330,7 +13366,7 @@
 			(uuid "8c924b51-6c72-4346-85dd-8dc5212145c7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_U2B1")
 					(unit 1)
@@ -13396,7 +13432,7 @@
 			(uuid "95a41963-f4ec-490a-ad8a-10177650664e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C8B1")
 					(unit 1)
@@ -13462,7 +13498,7 @@
 			(uuid "2d21f2ea-b097-4777-a975-8a743a00e2b6")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R3A1")
 					(unit 1)
@@ -13531,7 +13567,7 @@
 			(uuid "30a58394-3ec0-4a52-8b7e-be44912c7140")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R64")
 					(unit 1)
@@ -13601,7 +13637,7 @@
 			(uuid "b8bc59a4-fcc2-46cd-90b8-5dff2f9c52e9")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C57")
 					(unit 1)
@@ -13669,7 +13705,7 @@
 			(uuid "7c91051e-4bd8-49fb-b7ff-1d14099ac8a0")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "L51")
 					(unit 1)
@@ -13735,7 +13771,7 @@
 			(uuid "9956527d-7e19-4a60-8707-9f27357053ec")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_V1")
 					(unit 1)
@@ -13805,7 +13841,7 @@
 			(uuid "5c152abc-8cf6-4f1c-8f21-b94484da5860")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R54")
 					(unit 1)
@@ -13874,7 +13910,7 @@
 			(uuid "63d52ef2-13d1-4331-a9cd-090b66babeee")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R55")
 					(unit 1)
@@ -14033,7 +14069,7 @@
 			(uuid "3e083f66-ee45-41a0-be86-ca5b8fe90358")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U7")
 					(unit 1)
@@ -14100,7 +14136,7 @@
 			(uuid "7f85e5ba-3d09-4f21-9038-8f578e5cebc6")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C17")
 					(unit 1)
@@ -14166,7 +14202,7 @@
 			(uuid "5596f1b5-a0a0-46d9-9486-1bb863a6414d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "#FLG02")
 					(unit 1)
@@ -14229,7 +14265,7 @@
 			(uuid "f8751f16-e967-4a20-bd8a-ebb795426603")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J_BAT_MID1")
 					(unit 1)
@@ -14298,7 +14334,7 @@
 			(uuid "44a233ca-763e-4f1f-b720-7fedeccb5636")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R53")
 					(unit 1)
@@ -14367,7 +14403,7 @@
 			(uuid "bb9be292-db61-43be-86fe-e0aae30ac58e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R58")
 					(unit 1)
@@ -14433,7 +14469,7 @@
 			(uuid "c0622dd9-a4fe-4b4d-b35a-74f801738728")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_V2")
 					(unit 1)
@@ -14640,7 +14676,7 @@
 			(uuid "8247c8fc-8210-4f7e-80f7-7ab412262671")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U1")
 					(unit 1)
@@ -14703,7 +14739,7 @@
 			(uuid "1076b9fc-16e6-4dc7-a005-eeb2ccb1700d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J1(VCC)1")
 					(unit 1)
@@ -14766,7 +14802,7 @@
 			(uuid "c611b4de-cc8c-499f-a630-a775afa461e3")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J_BAT1")
 					(unit 1)
@@ -14850,7 +14886,7 @@
 			(uuid "d1d29471-aa0b-4824-8c1f-e7636ec0648d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U6")
 					(unit 1)
@@ -14916,7 +14952,7 @@
 			(uuid "36310a7c-2e19-435d-b764-07847969ce02")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_U6B1")
 					(unit 1)
@@ -14982,7 +15018,7 @@
 			(uuid "60c3aa7d-537a-40a7-ab7e-b326481cfb88")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U5")
 					(unit 1)
@@ -15048,7 +15084,7 @@
 			(uuid "5b9f759f-d3c6-49ce-ad7b-7588defb4a11")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R12")
 					(unit 1)
@@ -15115,7 +15151,7 @@
 			(uuid "613e7764-9c71-4a60-ab77-c0fa573adcb0")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C2A1")
 					(unit 1)
@@ -15181,7 +15217,7 @@
 			(uuid "e2dfd2de-c3ad-45c0-bdb6-c2b8e901cd38")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C16")
 					(unit 1)
@@ -15250,7 +15286,7 @@
 			(uuid "7b40636c-633a-4400-8951-6ec589ca9e7a")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R63")
 					(unit 1)
@@ -15320,7 +15356,7 @@
 			(uuid "1afe37bc-bec1-48fc-a45c-2ca943f35b0f")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C53")
 					(unit 1)
@@ -15390,7 +15426,7 @@
 			(uuid "946dde9f-c741-4fec-aac3-44d4809d5255")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C52")
 					(unit 1)
@@ -15456,7 +15492,7 @@
 			(uuid "bd93bfbf-84ab-48a7-8b34-9d3061df1eb7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R7")
 					(unit 1)
@@ -15529,7 +15565,7 @@
 			(uuid "73570cea-e843-4da6-9260-57a2505ed656")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "SW2")
 					(unit 1)
@@ -15596,7 +15632,7 @@
 			(uuid "01cd2dbc-71f3-4604-9915-7486a18fc9e8")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_PROT1")
 					(unit 1)
@@ -15665,7 +15701,7 @@
 			(uuid "47c1607d-147c-4c20-b24b-643715e2f67b")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R56")
 					(unit 1)
@@ -15732,7 +15768,7 @@
 			(uuid "a973c0e7-38b0-4b93-80e5-99ea82500d66")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R11")
 					(unit 1)
@@ -15799,7 +15835,7 @@
 			(uuid "4d8c421c-815d-4814-aaa6-dca62a7317c8")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_G1")
 					(unit 1)
@@ -15866,7 +15902,7 @@
 			(uuid "80079b1d-037a-44c8-b6c2-fe63dc9c4768")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R15B1")
 					(unit 1)
@@ -15929,7 +15965,7 @@
 			(uuid "ad970add-e735-4be6-969e-2ec753f4ad9e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J(PA9)1")
 					(unit 1)
@@ -15998,7 +16034,7 @@
 			(uuid "90db70ee-ea9c-4b2c-a0c9-6192687cddcc")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R52")
 					(unit 1)
@@ -16064,7 +16100,7 @@
 			(uuid "5264d317-0ec1-4aae-8bc7-89553e6f09dd")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R8")
 					(unit 1)
@@ -16134,7 +16170,7 @@
 			(uuid "5cf28de9-a346-4e15-b302-5409faebd680")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C56")
 					(unit 1)
@@ -16211,7 +16247,7 @@
 			(uuid "a785be80-e767-4472-a534-b857f425607f")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "D51")
 					(unit 1)
@@ -16277,7 +16313,7 @@
 			(uuid "60660947-bf0b-4201-ac3d-76caef02b9eb")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "#FLG01")
 					(unit 1)
@@ -16344,7 +16380,7 @@
 			(uuid "a7993cb7-53a1-402e-9761-7c89df588bbb")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C18")
 					(unit 1)
@@ -16411,7 +16447,7 @@
 			(uuid "6ed495b6-0fde-4892-b8da-856bb450ae75")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C3")
 					(unit 1)
@@ -16477,7 +16513,7 @@
 			(uuid "30506884-a53e-4cf2-b31c-23baea4c5b5d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "D1")
 					(unit 1)
@@ -16546,7 +16582,7 @@
 			(uuid "e12c965b-b655-4ce2-a9f1-b0e042bfb97e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R60")
 					(unit 1)
@@ -16613,7 +16649,7 @@
 			(uuid "593735c5-9957-420d-b119-0b5a7eff3f85")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C12")
 					(unit 1)
@@ -16679,7 +16715,7 @@
 			(uuid "7114ebdd-2502-4eae-87fd-6d7ab4c02d2a")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R2")
 					(unit 1)
@@ -16742,7 +16778,7 @@
 			(uuid "c501d2c3-48fe-4a83-80ed-66e47be76380")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J2(GND)1")
 					(unit 1)
@@ -16825,7 +16861,7 @@
 			(uuid "711d13a4-e088-41d5-be97-8f94b022ef05")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J51")
 					(unit 1)
@@ -16894,7 +16930,7 @@
 			(uuid "2bf5aa58-f9a3-46f9-a96e-87231dc9f0e3")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R57")
 					(unit 1)
@@ -16961,7 +16997,7 @@
 			(uuid "c2c495c6-6c84-4766-9585-22af39212fbe")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C7")
 					(unit 1)
@@ -17028,7 +17064,7 @@
 			(uuid "cdd605be-6eb9-4ca5-8f50-c4c4c09bfdd9")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R9")
 					(unit 1)
@@ -17091,7 +17127,7 @@
 			(uuid "3fcb7b4e-c0f4-425b-9185-b43644fe8537")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J_BAT2")
 					(unit 1)
@@ -17157,7 +17193,7 @@
 			(uuid "56888ace-8bb1-461c-a615-373cdeed2073")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_MIC1")
 					(unit 1)
@@ -17227,7 +17263,7 @@
 			(uuid "3b89e3a9-7322-4b02-8cd3-dae37c916a5a")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C55")
 					(unit 1)
@@ -17294,7 +17330,7 @@
 			(uuid "d2708e73-e15d-4573-8390-7cbd1515ef41")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_U2A1")
 					(unit 1)
@@ -17360,7 +17396,7 @@
 			(uuid "f1a1d729-b8b4-4f04-b9b2-48b640e0d6ae")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "D2")
 					(unit 1)
@@ -17427,7 +17463,7 @@
 			(uuid "0e16f71e-233c-4594-8e39-2784b0b15c49")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C22")
 					(unit 1)
@@ -17493,7 +17529,7 @@
 			(uuid "0f7d5ab2-7509-463b-a751-72db4dc62d8d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_B2")
 					(unit 1)
@@ -17559,7 +17595,7 @@
 			(uuid "f54fe13a-43a8-4431-988e-d46749f1768f")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C14")
 					(unit 1)
@@ -17625,7 +17661,7 @@
 			(uuid "24f54b4c-4493-4678-996b-762f07289c6c")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_V1")
 					(unit 1)
@@ -17691,7 +17727,7 @@
 			(uuid "81544a6f-f769-42ab-bae0-1908d2d080a6")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C9")
 					(unit 1)
@@ -17760,7 +17796,7 @@
 			(uuid "db5ac07c-2521-424c-9bda-30f5a225a3f8")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R59")
 					(unit 1)
@@ -17823,7 +17859,7 @@
 			(uuid "f99410d8-4ad3-4ff2-a671-588f012d7adc")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "DEBUG2")
 					(unit 1)
@@ -17890,7 +17926,7 @@
 			(uuid "e34a57d7-8d85-4250-b0c1-79e74bd03629")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C15")
 					(unit 1)
@@ -17957,7 +17993,7 @@
 			(uuid "04bbf456-66ac-4612-ae5c-75f9353afda9")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R_PD1")
 					(unit 1)
@@ -18023,7 +18059,7 @@
 			(uuid "ff07639f-fef0-4f9d-8608-e5c47c9df94d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R6A1")
 					(unit 1)
@@ -18090,7 +18126,7 @@
 			(uuid "daae6363-ccb7-4e80-b238-62219bfd5582")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C10")
 					(unit 1)
@@ -18157,7 +18193,7 @@
 			(uuid "eae1d804-bc4e-49e8-b959-8e3ca0b7bfc7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C6")
 					(unit 1)
@@ -18224,7 +18260,7 @@
 			(uuid "db1efec1-f840-4afa-aa65-e99ecaaf386e")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C8A1")
 					(unit 1)
@@ -18291,7 +18327,7 @@
 			(uuid "377d1cd7-1e65-49bb-b3cb-77ff683dfb1b")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R13")
 					(unit 1)
@@ -18357,7 +18393,7 @@
 			(uuid "6844e995-a21d-424d-bbf4-61df8c4515db")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R3B1")
 					(unit 1)
@@ -18441,7 +18477,7 @@
 			(uuid "e14c4ce6-a3b5-4955-814f-ca1b9525248c")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U2")
 					(unit 1)
@@ -18511,7 +18547,7 @@
 			(uuid "36037113-70a4-482f-adfa-798d2816af7a")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C54")
 					(unit 1)
@@ -18574,7 +18610,7 @@
 			(uuid "796098e6-8b05-44af-b081-321b3e0cfca3")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J(PA10)1")
 					(unit 1)
@@ -18732,7 +18768,7 @@
 			(uuid "8c8b6aa1-8a8f-4600-837b-ad118bb4c36d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U4")
 					(unit 1)
@@ -18798,7 +18834,7 @@
 			(uuid "9ffd83a0-489b-44bd-8b24-46a5774b7047")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_AMP1")
 					(unit 1)
@@ -18861,7 +18897,7 @@
 			(uuid "41402c78-8d96-4064-8852-3a32083b7eb7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J3(SWCLK)1")
 					(unit 1)
@@ -18930,7 +18966,7 @@
 			(uuid "40335251-5f1b-4b1e-8b49-36371096cfc0")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R61")
 					(unit 1)
@@ -19002,7 +19038,7 @@
 			(uuid "f6dd7e66-85d6-4605-becd-9662a11acf6a")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "SW1")
 					(unit 1)
@@ -19071,7 +19107,7 @@
 			(uuid "4ac3020e-ce45-4f1c-9bf3-2e5eca4b075d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C51")
 					(unit 1)
@@ -19140,7 +19176,7 @@
 			(uuid "e3d11c51-15f7-419d-8ee9-7013855a3b14")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R62")
 					(unit 1)
@@ -19206,7 +19242,7 @@
 			(uuid "7dd369bb-5121-487e-ba9e-43de9d920c5d")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C23")
 					(unit 1)
@@ -19273,7 +19309,7 @@
 			(uuid "411c19c9-9ccc-4707-a1d3-e31aa6f15f36")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_U6A1")
 					(unit 1)
@@ -19339,7 +19375,7 @@
 			(uuid "bcc21490-309d-46e2-ac35-8c6ab76ed4ee")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C20")
 					(unit 1)
@@ -19405,7 +19441,7 @@
 			(uuid "2c0efdd6-c67c-4a22-a87b-f0d2ced52520")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "R1")
 					(unit 1)
@@ -19471,7 +19507,7 @@
 			(uuid "0cf3e94b-c5b1-4389-b8ca-91f988768447")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C5")
 					(unit 1)
@@ -19534,7 +19570,7 @@
 			(uuid "a6608968-e4db-4489-b368-ec4b21b05dae")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J4(SWDIO)1")
 					(unit 1)
@@ -19600,7 +19636,7 @@
 			(uuid "1b4aad35-2e8d-494b-8988-30f055f5560b")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C13")
 					(unit 1)
@@ -19667,7 +19703,7 @@
 			(uuid "fe59e8af-e1be-430a-93d5-13bc274d38f9")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C_GAIN1")
 					(unit 1)
@@ -19730,7 +19766,7 @@
 			(uuid "2b8f8127-2d6d-45ef-9058-097583e604a7")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "J5(NRST)1")
 					(unit 1)
@@ -19796,7 +19832,7 @@
 			(uuid "9e5de74a-118a-4eca-9808-afb33396e645")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "C21")
 					(unit 1)
@@ -20021,7 +20057,7 @@
 			(uuid "6d7acd31-81e5-446b-978b-acaeaef49a67")
 		)
 		(instances
-			(project "revised_boneconduction"
+			(project "BoneConduction_KiCAD_Circuits"
 				(path "/a109ca84-775b-45cb-bf31-a5d0ea548449"
 					(reference "U51")
 					(unit 1)

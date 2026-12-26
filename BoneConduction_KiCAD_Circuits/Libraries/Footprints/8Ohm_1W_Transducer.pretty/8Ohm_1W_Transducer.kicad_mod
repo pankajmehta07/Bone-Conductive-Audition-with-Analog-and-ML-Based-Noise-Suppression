@@ -1,0 +1,220 @@
+(footprint "8Ohm_1W_Transducer"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "surface-mounted straight pin header, 1x02, 2.54mm pitch, single row, style 2 (pin 1 right)")
+	(tags "Surface mounted pin header SMD 1x02 2.54mm single row style2 pin1 right")
+	(property "Reference" "REF**"
+		(at 0 -3.65 0)
+		(layer "F.SilkS")
+		(uuid "cc24278e-b44a-4794-8c3b-9036768b8b0c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "8Ohm_1W_Transducer"
+		(at 0 3.65 0)
+		(layer "F.Fab")
+		(uuid "dd4e584b-2fd4-4065-bb65-249a0a0f751a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1a93e68f-0a2b-4c02-afb2-69426d922ee6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3a18cb61-59f2-4390-952d-b57f3e17e78d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.4 -2.1)
+		(end -1.38 -2.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "08d226e4-eae5-4a80-8c25-ef02c9eff4ad")
+	)
+	(fp_line
+		(start -1.38 -2.1)
+		(end 1.38 -2.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e277c5bd-892e-4f71-bb89-916d3b9f2002")
+	)
+	(fp_line
+		(start -1.38 -0.5)
+		(end -1.38 0.46)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0406c223-2459-4f7c-b0ff-df4b47b2d1f0")
+	)
+	(fp_line
+		(start -1.28 1.915)
+		(end -1.28 2.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8e4afe3d-7cf6-4a04-9d6c-e305762c200b")
+	)
+	(fp_line
+		(start -1.28 2.2)
+		(end 1.48 2.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1c27ecf2-96a1-46c6-8c3a-c45ddb9bd021")
+	)
+	(fp_line
+		(start 1.38 -2.1)
+		(end 1.38 -2.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "647c0cb4-377e-4dc3-9dea-f95d21396a94")
+	)
+	(fp_line
+		(start 1.38 -2.08)
+		(end 1.38 -0.46)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5bb05faa-285c-4c32-8e7b-a97c30b02dd7")
+	)
+	(fp_line
+		(start 1.38 -0.46)
+		(end 1.38 2.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "651d87ad-ad96-4dff-9b91-90bd7f2bbf73")
+	)
+	(fp_rect
+		(start -1.3 -2.1)
+		(end 1.4 2.24)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "befacc7e-dc5e-4ecb-a985-a26044cd3d6c")
+	)
+	(fp_line
+		(start -1.29 -2.2)
+		(end 0.3 -2.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bb826b93-0c8c-47b2-828e-c94ee126904e")
+	)
+	(fp_line
+		(start -1.27 -2.2)
+		(end -1.27 2.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "858ef84e-dbba-4350-a696-cc37bf89eff7")
+	)
+	(fp_line
+		(start 1.27 -1.8)
+		(end 0.3 -2.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2ad2cfd7-8d1c-4a23-bb17-025c828922fa")
+	)
+	(fp_line
+		(start 1.27 2.2)
+		(end 1.27 -1.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3669727d-7f91-4673-856b-8502d51748af")
+	)
+	(fp_line
+		(start 1.37 2.2)
+		(end -1.17 2.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a01e803a-53f2-4e23-8a00-c4439db782a3")
+	)
+	(pad "1" smd rect
+		(at 0 -1.3)
+		(size 2.51 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "067fb7b6-54dd-4944-8ea0-103e85b02b3c")
+	)
+	(pad "2" smd rect
+		(at 0 1.27)
+		(size 2.51 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2d3d43e0-f4cc-4791-b400-e57865c8aac5")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Right.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
