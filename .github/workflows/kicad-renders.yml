@@ -1,103 +1,115 @@
-name: Render KiCad files
+name: KiCad Renders
 
 on:
   push:
     branches:
       - main
     paths:
-      - "BoneConduction_KiCAD_Circuits/**"
+      - "BoneConduction_KiCAD_Circuits/**/*.kicad_pcb"
+      - "BoneConduction_KiCAD_Circuits/**/*.kicad_sch"
+      - "BoneConduction_KiCAD_Circuits/**/*.kicad_pro"
+      - "BoneConduction_KiCAD_Circuits/Libraries/**"
+      - "BoneConduction_KiCAD_Circuits/fp-lib-table"
+      - "BoneConduction_KiCAD_Circuits/sym-lib-table"
       - ".github/workflows/kicad-renders.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: kicad-renders
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0.9
+      options: --user root
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Export schematic and PCB
+      - name: Export schematic and PCB renders
         shell: bash
         run: |
-          set -e
-          mkdir -p renders
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/kicad-renders"
+          rm -rf "$OUT"
+          mkdir -p "$OUT"
 
-          docker run --rm \
-            --volume "${GITHUB_WORKSPACE}:/work" \
-            --workdir /work \
-            kicad/kicad:9.0.9 \
-            bash -lc '
-              set -e
-              kicad-cli sch export svg \
-                --exclude-drawing-sheet \
-                --output renders \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_sch
+          SCH="BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_sch"
+          PCB="BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb"
 
-              mv renders/BoneConduction_KiCAD_Circuits.svg renders/schematic.svg
+          kicad-cli pcb render \
+            --side top \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_top.png" \
+            "$PCB"
 
-              kicad-cli pcb export svg \
-                --output renders/pcb_front.svg \
-                --layers "F.Cu,F.SilkS,F.Mask,F.Paste,Edge.Cuts" \
-                --page-size-mode 2 \
-                --exclude-drawing-sheet \
-                --mode-single \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+          kicad-cli pcb render \
+            --side bottom \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_bottom.png" \
+            "$PCB"
 
-              kicad-cli pcb export svg \
-                --output renders/pcb_back.svg \
-                --layers "B.Cu,B.SilkS,B.Mask,B.Paste,Edge.Cuts" \
-                --page-size-mode 2 \
-                --exclude-drawing-sheet \
-                --mode-single \
-                --mirror \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+          kicad-cli pcb render \
+            --rotate '-45,0,35' \
+            --perspective \
+            --zoom 0.85 \
+            --width 1600 --height 1200 \
+            --output "$OUT/pcb_3d_iso.png" \
+            "$PCB"
 
-              kicad-cli pcb render \
-                --output renders/pcb_3d_top.png \
-                --width 1600 --height 900 --side top --quality high \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+          kicad-cli pcb export svg \
+            --layers F.Cu,F.SilkS,F.CrtYd,F.Fab,Edge.Cuts \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            --output "$OUT/pcb_front.svg" \
+            "$PCB"
 
-              kicad-cli pcb render \
-                --output renders/pcb_3d_bottom.png \
-                --width 1600 --height 900 --side bottom --quality high \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+          kicad-cli pcb export svg \
+            --layers B.Cu,B.SilkS,B.CrtYd,B.Fab,Edge.Cuts \
+            --mirror \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            --output "$OUT/pcb_back.svg" \
+            "$PCB"
 
-              kicad-cli pcb render \
-                --output renders/pcb_3d_iso.png \
-                --width 1600 --height 900 --side top --quality high \
-                --rotate "-45,0,45" \
-                BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
-            '
+          kicad-cli sch export svg \
+            --exclude-drawing-sheet \
+            --output "$OUT" \
+            "$SCH"
+          mv "$OUT/BoneConduction_KiCAD_Circuits.svg" "$OUT/schematic.svg"
 
-      - name: Upload renders
-        uses: actions/upload-artifact@v4
-        with:
-          name: kicad-renders
-          path: renders
-          if-no-files-found: error
+          ls -lh "$OUT"
 
-  publish:
-    needs: render
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download renders
-        uses: actions/download-artifact@v4
-        with:
-          name: kicad-renders
-          path: renders
-
-      - name: Publish to renders branch
+      - name: Publish renders to renders branch
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/kicad-renders"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+
+          cat > "$OUT/README.md" <<EOF
+          # Auto-generated KiCad renders
+
+          Generated from \`main\` commit \`${SHORT_SHA}\` by \`.github/workflows/kicad-renders.yml\`.
+          EOF
+
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan renders
-          git add renders
-          git commit -m "Update KiCad renders"
-          git push --force origin HEAD:refs/heads/renders
+
+          git checkout --orphan renders
+          git rm -rf .
+          git clean -fdx
+          cp -a "$OUT"/. .
+
+          git add -A
+          git commit -m "Render KiCad views for ${SHORT_SHA}"
+          git push --force origin renders
