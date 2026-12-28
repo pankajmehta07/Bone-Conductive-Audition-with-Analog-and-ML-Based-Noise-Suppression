@@ -93,6 +93,7 @@ jobs:
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/kicad-renders"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           SHORT_SHA="$(git rev-parse --short HEAD)"
 
           cat > "$OUT/README.md" <<EOF
@@ -101,7 +102,6 @@ jobs:
           Generated from \`main\` commit \`${SHORT_SHA}\` by \`.github/workflows/kicad-renders.yml\`.
           EOF
 
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
