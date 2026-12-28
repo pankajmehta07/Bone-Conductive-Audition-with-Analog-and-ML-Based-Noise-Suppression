@@ -1,0 +1,107 @@
+name: Render KiCad files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "BoneConduction_KiCAD_Circuits/**"
+      - ".github/workflows/kicad-renders.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0.9
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Export schematic and PCB
+        shell: bash
+        run: |
+          set -e
+          mkdir -p renders
+
+          kicad-cli sch export svg \
+            --exclude-drawing-sheet \
+            --output renders \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_sch
+
+          mv renders/BoneConduction_KiCAD_Circuits.svg renders/schematic.svg
+
+          kicad-cli pcb export svg \
+            --output renders/pcb_front.svg \
+            --layers "F.Cu,F.SilkS,F.Mask,F.Paste,Edge.Cuts" \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+
+          kicad-cli pcb export svg \
+            --output renders/pcb_back.svg \
+            --layers "B.Cu,B.SilkS,B.Mask,B.Paste,Edge.Cuts" \
+            --page-size-mode 2 \
+            --exclude-drawing-sheet \
+            --mode-single \
+            --mirror \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+
+          kicad-cli pcb render \
+            --output renders/pcb_3d_top.png \
+            --width 1600 \
+            --height 900 \
+            --side top \
+            --quality high \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+
+          kicad-cli pcb render \
+            --output renders/pcb_3d_bottom.png \
+            --width 1600 \
+            --height 900 \
+            --side bottom \
+            --quality high \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+
+          kicad-cli pcb render \
+            --output renders/pcb_3d_iso.png \
+            --width 1600 \
+            --height 900 \
+            --side top \
+            --quality high \
+            --rotate "-45,0,45" \
+            BoneConduction_KiCAD_Circuits/BoneConduction_KiCAD_Circuits.kicad_pcb
+
+      - name: Upload renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-renders
+          path: renders
+          if-no-files-found: error
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download renders
+        uses: actions/download-artifact@v4
+        with:
+          name: kicad-renders
+          path: renders
+
+      - name: Publish to renders branch
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan renders
+          git add renders
+          git commit -m "Update KiCad renders"
+          git push --force origin HEAD:refs/heads/renders
