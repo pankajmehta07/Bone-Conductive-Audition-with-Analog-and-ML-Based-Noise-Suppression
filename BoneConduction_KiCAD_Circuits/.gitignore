@@ -14,3 +14,37 @@ fp-info-cache
 
 .DS_Store 
 Thumbs.db
+
+
+# Backplane runtime, cache & secrets
+.history/
+antigravity/
+backups/
+bundled/
+cache/
+ckpt/
+diagnostics/
+events.jsonl
+fab/
+gpui-drafts.json
+gpui-place.json
+gpui-unsent.json
+guard/
+hub.lock
+hub.log
+hub.owner
+kicad/
+kistack/
+machine-id
+mcp/
+models.cache
+parts/
+plot/
+prices/
+secrets/
+shims/
+token
+update/
+mail/
+.backplane/
+output/
