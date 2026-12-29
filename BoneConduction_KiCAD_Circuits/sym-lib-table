@@ -9,4 +9,5 @@
   (lib (name "TLV76701DGNR")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/TLV76701DGNR.kicad_sym")(options "")(descr ""))
   (lib (name "BoneConductionTransducer")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/BoneConductionTransducer.kicad_sym")(options "")(descr ""))
   (lib (name "4-1437565-9")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/4-1437565-9.kicad_sym")(options "")(descr ""))
+  (lib (name "BQ25887RGER")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Symbols/BQ25887RGER.kicad_sym")(options "")(descr ""))
 )
